@@ -378,6 +378,7 @@ h1 {
 .odds-table { max-width: 900px; }
 .odds-table td { vertical-align: middle; }
 .odds-bet { font-weight: 700; color: var(--navy); white-space: nowrap; }
+@media (max-width: 600px) { .odds-bet { white-space: normal; min-width: 7em; } }
 .odds-cell span { display: block; line-height: 1.35; }
 .odds-name { font-weight: 600; }
 .odds-pays { font-size: 1.25em; font-weight: 800; color: #8a5a12; }

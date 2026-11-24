@@ -181,7 +181,9 @@
   }
 
   // Short name for a bet: the title up to its colon ("Ben vs Hamish: who wins…" → "Ben vs Hamish").
-  const shortLabel = (m) => m.title.split(':')[0];
+  // Hand-picked short names for bets whose titles are long questions.
+  const SHORT_LABELS = { 'heather-pb': 'Heather beating her PB' };
+  const shortLabel = (m) => SHORT_LABELS[m.id] || m.title.split(':')[0];
 
   function statusText(m) {
     if (m.result === 'void') return 'Void: refunded';
