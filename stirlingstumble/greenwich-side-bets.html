@@ -23,6 +23,19 @@
       Side Bets is not open yet: the betting database has not been connected.
     </div>
 
+    <!-- ===== PASSCODE LOCK ===== -->
+    <section id="lock" class="section lock-panel">
+      <h2>🔒 Members Only</h2>
+      <p>Enter the passcode to see the side bets.</p>
+      <form id="lock-form" class="lock-form">
+        <input id="lock-code" type="password" inputmode="numeric" autocomplete="off" placeholder="Passcode" aria-label="Passcode">
+        <button type="submit">Unlock</button>
+      </form>
+      <p id="lock-message" class="bet-message" role="status"></p>
+    </section>
+
+    <div id="side-content" hidden>
+
     <!-- ===== HOUSE RULES ===== -->
     <section class="section">
       <h2>House Rules</h2>
@@ -81,6 +94,7 @@
       <ul id="feed" class="bet-feed"><li class="muted">No bets yet.</li></ul>
     </section>
 
+    </div><!-- /side-content -->
   </div>
 
   <div class="tartan-accent"></div>
@@ -248,20 +262,42 @@
     renderBalance();
   }
 
+  // The passcode is checked by the database, not by this page. It is remembered on this device.
+  let passcode = '';
+  try { passcode = localStorage.getItem('side-code') || ''; } catch (e) {}
+
   async function load() {
+    if (!passcode) return;
     try {
-      [markets, bets] = await Promise.all([
-        api('side_markets?select=*&order=sort'),
-        api('side_bets?select=*&order=placed_at'),
-      ]);
+      const book = await api('rpc/get_side_book', { method: 'POST', body: JSON.stringify({ p_code: passcode }) });
+      markets = book.markets;
+      bets = book.bets;
+      $('lock').hidden = true;
+      $('side-content').hidden = false;
+      try { localStorage.setItem('side-code', passcode); } catch (e) {}
       renderAll();
       if (!markets.length) {
         $('odds-summary').innerHTML = '<tr><td colspan="5" class="muted">No side bets yet. Check back soon.</td></tr>';
       }
     } catch (e) {
-      $('not-connected').hidden = false; // tables not set up yet
+      if (/passcode/i.test(e.message)) {
+        passcode = '';
+        try { localStorage.removeItem('side-code'); } catch (e2) {}
+        $('side-content').hidden = true;
+        $('lock').hidden = false;
+        $('lock-message').textContent = 'Wrong passcode.';
+      } else {
+        $('lock-message').textContent = e.message;
+      }
     }
   }
+
+  $('lock-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    passcode = $('lock-code').value.trim();
+    $('lock-message').textContent = passcode ? 'Checking…' : 'Enter the passcode.';
+    load();
+  });
 
   async function placeBet(marketId, pick) {
     const msg = $('bet-message');
@@ -277,7 +313,7 @@
     try {
       const r = await api('rpc/place_side_bet', {
         method: 'POST',
-        body: JSON.stringify({ p_name: name, p_pin: pin, p_market: marketId, p_pick: pick, p_stake: stake }),
+        body: JSON.stringify({ p_code: passcode, p_name: name, p_pin: pin, p_market: marketId, p_pick: pick, p_stake: stake }),
       });
       msg.textContent = `Done: ${fmt(stake)} on ${pickName}. You have ${fmt(r.left)} left to bet.`;
       await load();
