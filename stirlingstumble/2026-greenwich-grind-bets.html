@@ -69,12 +69,12 @@
       <h2>Leaderboard</h2>
       <div class="results-wrap">
         <table class="results">
-          <thead><tr><th class="pos">#</th><th>Bettor</th><th>Staked</th><th>Balance</th><th>If Fin &amp; Ani drew</th></tr></thead>
-          <tbody id="leaderboard"><tr><td colspan="5" class="muted">No bets yet.</td></tr></tbody>
+          <thead><tr><th class="pos">#</th><th>Bettor</th><th>Staked</th><th>If Fin &amp; Ani drew</th><th>Ani won (as settled)</th><th>If Fin won</th></tr></thead>
+          <tbody id="leaderboard"><tr><td colspan="6" class="muted">No bets yet.</td></tr></tbody>
         </table>
       </div>
-      <p class="odds-note">The last column is the alternative payout if Fin vs Ani is ruled a draw:
-      that bet becomes void and everyone gets their stake on it back.</p>
+      <p class="odds-note">Fin vs Ani is disputed, so the leaderboard shows final balances three ways and
+      is ranked by the draw. In a draw that bet is void and everyone gets their stake on it back.</p>
     </section>
 
     <!-- ===== BET FEED ===== -->
@@ -221,11 +221,16 @@
     const names = [...new Set(bets.map((b) => b.player))];
     if (!names.length) return;
     // Alternative payout: Fin vs Ani ruled a draw, so that bet is void.
-    const DRAW = { 'fin-ani': 'void' };
-    const rows = names.map((n) => ({ name: n, ...balanceOf(n), draw: balanceOf(n, DRAW).balance }))
-      .sort((a, b) => b.balance - a.balance || a.name.localeCompare(b.name));
+    // Fin vs Ani is disputed: show balances as settled, as a draw (void) and as a Fin win,
+    // ranked by the draw.
+    const rows = names.map((n) => ({
+      name: n,
+      ...balanceOf(n),
+      draw: balanceOf(n, { 'fin-ani': 'void' }).balance,
+      finWon: balanceOf(n, { 'fin-ani': 'a' }).balance,
+    })).sort((a, b) => b.draw - a.draw || a.name.localeCompare(b.name));
     $('leaderboard').innerHTML = rows.map((r, i) =>
-      `<tr><td class="pos">${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.staked)}</td><td><strong>${fmt(r.balance)}</strong></td><td>${fmt(r.draw)}</td></tr>`
+      `<tr><td class="pos">${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.staked)}</td><td><strong>${fmt(r.draw)}</strong></td><td>${fmt(r.balance)}</td><td>${fmt(r.finWon)}</td></tr>`
     ).join('');
   }
 
