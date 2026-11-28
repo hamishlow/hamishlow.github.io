@@ -69,10 +69,12 @@
       <h2>Leaderboard</h2>
       <div class="results-wrap">
         <table class="results">
-          <thead><tr><th class="pos">#</th><th>Bettor</th><th>Staked</th><th>Balance</th></tr></thead>
-          <tbody id="leaderboard"><tr><td colspan="4" class="muted">No bets yet.</td></tr></tbody>
+          <thead><tr><th class="pos">#</th><th>Bettor</th><th>Staked</th><th>Balance</th><th>If Fin &amp; Ani drew</th></tr></thead>
+          <tbody id="leaderboard"><tr><td colspan="5" class="muted">No bets yet.</td></tr></tbody>
         </table>
       </div>
+      <p class="odds-note">The last column is the alternative payout if Fin vs Ani is ruled a draw:
+      that bet becomes void and everyone gets their stake on it back.</p>
     </section>
 
     <!-- ===== BET FEED ===== -->
@@ -115,21 +117,23 @@
   }
 
   // What each bet pays back once its market is settled (0 if it lost, null if unsettled).
-  function payout(bet) {
+  // `overrides` swaps in a different result for some bets, e.g. { 'fin-ani': 'void' }.
+  function payout(bet, overrides = {}) {
     const m = markets.find((x) => x.id === bet.market_id);
-    if (!m || !m.result) return null;
-    if (m.result === 'void') return bet.stake;
+    const result = overrides[bet.market_id] || (m && m.result);
+    if (!m || !result) return null;
+    if (result === 'void') return bet.stake;
     const inMarket = bets.filter((b) => b.market_id === m.id);
     const total = inMarket.reduce((s, b) => s + b.stake, 0);
-    const winPool = inMarket.filter((b) => b.pick === m.result).reduce((s, b) => s + b.stake, 0);
+    const winPool = inMarket.filter((b) => b.pick === result).reduce((s, b) => s + b.stake, 0);
     if (winPool === 0) return bet.stake; // nobody backed the winner: refund everyone
-    return bet.pick === m.result ? (bet.stake * total) / winPool : 0;
+    return bet.pick === result ? (bet.stake * total) / winPool : 0;
   }
 
-  function balanceOf(name) {
+  function balanceOf(name, overrides = {}) {
     const mine = bets.filter((b) => b.player.toLowerCase() === name.toLowerCase());
     const staked = mine.reduce((s, b) => s + b.stake, 0);
-    const returned = mine.reduce((s, b) => s + (payout(b) || 0), 0);
+    const returned = mine.reduce((s, b) => s + (payout(b, overrides) || 0), 0);
     return { staked, balance: BANKROLL - staked + returned };
   }
 
@@ -216,10 +220,12 @@
   function renderLeaderboard() {
     const names = [...new Set(bets.map((b) => b.player))];
     if (!names.length) return;
-    const rows = names.map((n) => ({ name: n, ...balanceOf(n) }))
+    // Alternative payout: Fin vs Ani ruled a draw, so that bet is void.
+    const DRAW = { 'fin-ani': 'void' };
+    const rows = names.map((n) => ({ name: n, ...balanceOf(n), draw: balanceOf(n, DRAW).balance }))
       .sort((a, b) => b.balance - a.balance || a.name.localeCompare(b.name));
     $('leaderboard').innerHTML = rows.map((r, i) =>
-      `<tr><td class="pos">${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.staked)}</td><td><strong>${fmt(r.balance)}</strong></td></tr>`
+      `<tr><td class="pos">${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.staked)}</td><td><strong>${fmt(r.balance)}</strong></td><td>${fmt(r.draw)}</td></tr>`
     ).join('');
   }
 

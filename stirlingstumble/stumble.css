@@ -564,3 +564,6 @@ footer {
 .lock-form input { font: inherit; font-size: 1.1em; padding: 10px 14px; width: 10em; border: 2px solid var(--navy); border-radius: 8px; text-align: center; letter-spacing: 0.2em; }
 .lock-form button { font: inherit; font-weight: 700; padding: 10px 20px; border: none; border-radius: 8px; background: var(--navy); color: #fff; cursor: pointer; }
 .lock-form button:hover { background: var(--navy-light); }
+
+/* Hide the stake box on closed or settled bets (display:flex would otherwise override [hidden]) */
+.stake-row[hidden] { display: none; }
