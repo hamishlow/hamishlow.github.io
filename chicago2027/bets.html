@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Chicago 2027 Stumble Bookies: five friendly marathon predictions for supporters.">
+  <title>Stumble Bookies | Chicago 2027</title>
+  <link rel="stylesheet" href="chicago.css">
+</head>
+<body class="bets-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html">CHICAGO<span>2027</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#the-cause">The cause</a>
+      <a href="index.html#our-story">Our story</a>
+      <a href="index.html#donate">Donate</a>
+      <a class="nav-cta" href="index.html">Back to Chicago2027 <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bets-hero">
+      <a class="back-link" href="index.html">&larr; Chicago2027</a>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> THE FRIENDLY FORECAST</p>
+      <h1>The Stumble<br><em>Bookies.</em></h1>
+      <p class="hero-intro">Five questions for the road to Chicago. Back your predictions with Stumble Pounds.</p>
+      <span class="status-pill">CHICAGO MARATHON · OCTOBER 2027</span>
+    </section>
+
+    <div class="bets-container">
+      <div id="connection-message" class="preview-notice" role="status">
+        Loading the Chicago Bookies…
+      </div>
+
+      <section class="section rules-section">
+        <div class="section-label"><span>01</span> HOW IT WORKS</div>
+        <h2>Five markets.<br><em>Shared pools.</em></h2>
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-number">01</span>
+            <h3>Donate to The Network</h3>
+            <p>Register here using the same name you’ll use for your donation. Once it’s confirmed, matching Stumble Pounds will be added to your balance: £1 or $1 gives you 1 S£.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-number">02</span>
+            <h3>Choose your stakes</h3>
+            <p>Use your balance across any of the five Yes/No markets. Each market is a shared pool: when it settles, the winning side shares the pool in proportion to its stakes.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-number">03</span>
+            <h3>Keep your account</h3>
+            <p>Your first registration sets your name and 4-digit PIN. Use the same name and PIN to check your balance and place later bets.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section account-section" aria-labelledby="account-title">
+        <div class="section-label"><span>02</span> YOUR ACCOUNT</div>
+        <div class="account-panel">
+          <div class="account-copy">
+            <h2 id="account-title">Register or<br><em>check your balance.</em></h2>
+            <p>After registering and making a donation, your verified donation amount will be credited by the organiser.</p>
+          </div>
+          <div class="account-form">
+            <label for="bettor-name">Your name</label>
+            <input id="bettor-name" type="text" maxlength="30" autocomplete="name" placeholder="At least 2 characters">
+            <label for="bettor-pin">4-digit PIN</label>
+            <input id="bettor-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="••••">
+            <div class="account-actions">
+              <button id="register-player" class="button button-dark" type="button">Register</button>
+              <button id="check-balance" class="button button-outline" type="button">Check balance</button>
+            </div>
+            <p id="account-message" class="form-message" role="status"></p>
+            <p class="balance-line">Available to bet <strong id="bettor-balance">Enter your name and PIN</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section book-section" aria-labelledby="book-title">
+        <div class="section-label"><span>03</span> THE BOOK</div>
+        <div class="book-heading">
+          <div>
+            <h2 id="book-title">Five questions.<br><em>Where do you stand?</em></h2>
+            <p>Odds move as the pools change. Betting closes at the confirmed marathon start time.</p>
+          </div>
+          <span class="status-pill">YES / NO</span>
+        </div>
+        <div class="results-wrap">
+          <table class="results odds-table">
+            <thead>
+              <tr><th>Market</th><th>Yes</th><th>No</th><th>Total pool</th><th>Status</th></tr>
+            </thead>
+            <tbody id="odds-summary">
+              <tr><td colspan="5" class="muted">Loading the markets…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="odds-note">Payouts shown are per S£1 staked, based on the pool right now. Odds change as bets are placed.</p>
+        <div id="markets" class="market-grid"></div>
+        <p id="bet-message" class="bet-message" role="status"></p>
+      </section>
+
+      <section class="section mileage-section" aria-labelledby="mileage-title">
+        <div class="section-label"><span>04</span> THE TRAINING RACE</div>
+        <div class="mileage-heading">
+          <div>
+            <h2 id="mileage-title">Miles on the<br><em>road to Chicago.</em></h2>
+            <p>Training mileage is counted from midnight on 1 January 2027 through the day before race day. Totals will be updated monthly; the activity-log source will be agreed before betting opens.</p>
+          </div>
+          <span class="status-pill">MONTHLY TOTALS</span>
+        </div>
+        <div id="mileage-totals" class="mileage-grid">
+          <p class="muted">Loading mileage totals…</p>
+        </div>
+      </section>
+
+      <section class="section leaderboard-section">
+        <div class="section-label"><span>05</span> LEADERBOARD</div>
+        <h2>Who’s climbing<br><em>the table?</em></h2>
+        <div class="results-wrap">
+          <table class="results">
+            <thead><tr><th class="pos">#</th><th>Supporter</th><th>Staked</th><th>Balance</th></tr></thead>
+            <tbody id="leaderboard"><tr><td colspan="4" class="muted">No credited supporters yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section feed-section">
+        <div class="section-label"><span>06</span> BETS PLACED</div>
+        <ul id="feed" class="bet-feed"><li class="muted">No bets yet.</li></ul>
+      </section>
+
+      <section class="bookie-cta">
+        <p class="eyebrow">BACK THE RUNNERS</p>
+        <h2>Every prediction starts<br>with a good cause.</h2>
+        <a class="button button-light" href="index.html#donate">See donation info <span aria-hidden="true">&rarr;</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark wordmark-footer" href="index.html">CHICAGO<span>2027</span></a>
+    <p>Stumble Pounds are the Bookies’ points.</p>
+    <a href="index.html">Back to Chicago2027 ↑</a>
+  </footer>
+
+  <script>
+  // This uses the existing public Supabase project and its publishable key.
+  // The Chicago tables and RPC functions are separate from the Greenwich Bookies.
+  const SUPABASE_URL = 'https://gsagfsebpsiknfogwgrf.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_aS45u0-HWFaVi5Z8gruDGw_a2GDEmo6';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+  const fmt = (n) => 'S£' + Number(n || 0).toLocaleString('en-GB', {
+    minimumFractionDigits: 0, maximumFractionDigits: 2,
+  });
+  let markets = [];
+  let bets = [];
+  let mileage = [];
+  let leaderboard = [];
+  let accountBalance = null;
+  let connected = false;
+
+  async function api(path, options = {}) {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+      ...options,
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(options.headers || {}) },
+    });
+    const body = await res.json().catch(() => null);
+    if (!res.ok) throw new Error((body && body.message) || 'Something went wrong (' + res.status + ').');
+    return body;
+  }
+
+  function isOpen(m) {
+    return Boolean(m.is_open && !m.result && m.closes_at && Date.now() < new Date(m.closes_at).getTime());
+  }
+
+  function marketStats(m) {
+    const inMarket = bets.filter((b) => b.market_id === m.id);
+    const total = inMarket.reduce((s, b) => s + Number(b.stake), 0);
+    const side = (pick) => {
+      const pool = inMarket.filter((b) => b.pick === pick)
+        .reduce((s, b) => s + Number(b.stake), 0);
+      return { pool, count: inMarket.filter((b) => b.pick === pick).length, odds: pool ? total / pool : null };
+    };
+    return { total, a: side('a'), b: side('b') };
+  }
+
+  function marketStatus(m) {
+    if (m.result === 'void') return 'Void · stakes refunded';
+    if (m.result) return 'Settled · ' + (m.result === 'a' ? m.option_a : m.option_b) + ' won';
+    if (isOpen(m)) return 'Open';
+    if (m.is_open && m.closes_at && Date.now() >= new Date(m.closes_at).getTime()) return 'Closed · awaiting result';
+    return 'Not open yet';
+  }
+
+  function renderSummary() {
+    if (!markets.length) return;
+    $('odds-summary').innerHTML = markets.map((m) => {
+      const s = marketStats(m);
+      const cell = (pick) => {
+        const x = s[pick];
+        const label = pick === 'a' ? m.option_a : m.option_b;
+        return `<td class="odds-cell"><span class="odds-name">${esc(label)}</span>
+          <span class="odds-pays">${x.odds ? x.odds.toFixed(2) + '×' : 'no bets'}</span>
+          <span class="odds-pool">${fmt(x.pool)} · ${x.count} bet${x.count === 1 ? '' : 's'}</span></td>`;
+      };
+      return `<tr><td class="odds-bet">${esc(m.title)}</td>${cell('a')}${cell('b')}
+        <td><strong>${fmt(s.total)}</strong></td><td class="odds-status${isOpen(m) ? ' odds-open' : ''}">${esc(marketStatus(m))}</td></tr>`;
+    }).join('');
+  }
+
+  function renderMarkets() {
+    if (!markets.length) {
+      $('markets').innerHTML = '<p class="muted">No markets are available. Check the Supabase setup.</p>';
+      return;
+    }
+    $('markets').innerHTML = markets.map((m) => {
+      const s = marketStats(m);
+      const open = isOpen(m);
+      const side = (pick) => {
+        const option = pick === 'a' ? m.option_a : m.option_b;
+        const stats = s[pick];
+        return `<button type="button" class="pick" data-market="${esc(m.id)}" data-pick="${pick}" ${open ? '' : 'disabled'}>
+          <span class="pick-name">${esc(option)}</span>
+          <span class="pick-odds">${stats.odds ? 'pays ' + stats.odds.toFixed(2) + '× per S£1' : 'no bets yet'}</span>
+          <span class="pick-pool">${fmt(stats.pool)} · ${stats.count} bet${stats.count === 1 ? '' : 's'}</span>
+        </button>`;
+      };
+      return `<article class="market-card">
+        <div class="market-card-heading"><h3>${esc(m.title)}</h3><span class="market-state">${esc(marketStatus(m))}</span></div>
+        <p class="market-details">${esc(m.details)}</p>
+        <div class="pick-row">${side('a')}${side('b')}</div>
+        <div class="stake-row" ${open ? '' : 'hidden'}>
+          <label for="stake-${esc(m.id)}">Stake in S£</label>
+          <input type="number" id="stake-${esc(m.id)}" min="0.01" step="0.01" value="10">
+          <span class="muted">Choose a side to place your bet.</span>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function renderLeaderboard() {
+    if (!leaderboard.length) {
+      $('leaderboard').innerHTML = '<tr><td colspan="4" class="muted">No credited supporters yet.</td></tr>';
+      return;
+    }
+    const rows = [...leaderboard].sort((a, b) => Number(b.balance) - Number(a.balance) || a.name.localeCompare(b.name));
+    $('leaderboard').innerHTML = rows.map((r, i) =>
+      `<tr><td class="pos">${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.staked)}</td><td><strong>${fmt(r.balance)}</strong></td></tr>`
+    ).join('');
+  }
+
+  function payout(bet) {
+    const m = markets.find((x) => x.id === bet.market_id);
+    if (!m || !m.result) return null;
+    if (m.result === 'void') return Number(bet.stake);
+    const inMarket = bets.filter((b) => b.market_id === m.id);
+    const total = inMarket.reduce((s, b) => s + Number(b.stake), 0);
+    const winPool = inMarket.filter((b) => b.pick === m.result)
+      .reduce((s, b) => s + Number(b.stake), 0);
+    if (!winPool) return Number(bet.stake);
+    return bet.pick === m.result ? Number(bet.stake) * total / winPool : 0;
+  }
+
+  function renderFeed() {
+    if (!bets.length) {
+      $('feed').innerHTML = '<li class="muted">No bets yet.</li>';
+      return;
+    }
+    $('feed').innerHTML = [...bets].reverse().map((b) => {
+      const m = markets.find((x) => x.id === b.market_id);
+      const pickName = m ? (b.pick === 'a' ? m.option_a : m.option_b) : b.pick;
+      const returned = payout(b);
+      const outcome = returned === null ? '' : returned > Number(b.stake)
+        ? ` <span class="win">returned ${fmt(returned)}</span>`
+        : returned === Number(b.stake) ? ' <span class="muted">refunded</span>' : ' <span class="lose">lost</span>';
+      const when = new Date(b.placed_at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      return `<li><strong>${esc(b.player)}</strong> put ${fmt(b.stake)} on <strong>${esc(pickName)}</strong>
+        ${m ? '(' + esc(m.title) + ')' : ''}${outcome} <span class="muted">· ${esc(when)}</span></li>`;
+    }).join('');
+  }
+
+  function renderMileage() {
+    if (!mileage.length) {
+      $('mileage-totals').innerHTML = '<p class="muted">Mileage totals will appear here.</p>';
+      return;
+    }
+    $('mileage-totals').innerHTML = mileage.map((row) => {
+      const updated = new Date(row.updated_at).toLocaleDateString('en-GB', {
+        year: 'numeric', month: 'long', day: 'numeric',
+      });
+      return `<article class="mileage-card">
+        <span>${esc(row.runner)}</span>
+        <strong>${Number(row.miles).toLocaleString('en-GB', { maximumFractionDigits: 2 })}</strong>
+        <small>miles · updated ${esc(updated)}</small>
+      </article>`;
+    }).join('');
+  }
+
+  function renderAll() {
+    renderSummary();
+    renderMarkets();
+    renderLeaderboard();
+    renderFeed();
+    renderMileage();
+    const openCount = markets.filter(isOpen).length;
+    $('connection-message').textContent = openCount
+      ? `Book connected · ${openCount} market${openCount === 1 ? '' : 's'} open.`
+      : 'Book connected. Markets are not open yet; they’ll open once the race start time and rules are confirmed.';
+    $('connection-message').classList.toggle('notice-open', openCount > 0);
+  }
+
+  async function load() {
+    try {
+      const results = await Promise.all([
+        api('chicago_markets?select=*&order=sort'),
+        api('chicago_bets?select=*&order=placed_at'),
+        api('chicago_training_mileage?select=*&order=runner'),
+        api('chicago_leaderboard?select=*'),
+      ]);
+      [markets, bets, mileage, leaderboard] = results;
+      connected = true;
+      renderAll();
+    } catch (e) {
+      connected = false;
+      $('connection-message').textContent = 'Could not load the Chicago Bookies: ' + e.message
+        + ' Make sure the Chicago SQL setup has been run in Supabase.';
+      $('connection-message').classList.remove('notice-open');
+      $('bet-message').textContent = e.message;
+      $('odds-summary').innerHTML = '<tr><td colspan="5" class="muted">Markets unavailable until the Supabase setup is complete.</td></tr>';
+      $('markets').innerHTML = '<p class="muted">Markets unavailable until the Supabase setup is complete.</p>';
+      $('mileage-totals').innerHTML = '<p class="muted">Mileage totals unavailable until the Supabase setup is complete.</p>';
+      $('leaderboard').innerHTML = '<tr><td colspan="4" class="muted">Leaderboard unavailable until the Supabase setup is complete.</td></tr>';
+      $('feed').innerHTML = '<li class="muted">Bet feed unavailable until the Supabase setup is complete.</li>';
+    }
+  }
+
+  async function checkBalance(showMessage = true) {
+    const name = $('bettor-name').value.trim();
+    const pin = $('bettor-pin').value.trim();
+    if (!name) { $('account-message').textContent = 'Enter your name first.'; $('bettor-name').focus(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { $('account-message').textContent = 'Enter your 4-digit PIN.'; $('bettor-pin').focus(); return; }
+    try {
+      const result = await api('rpc/chicago_player_balance', {
+        method: 'POST',
+        body: JSON.stringify({ p_name: name, p_pin: pin }),
+      });
+      accountBalance = Number(result.balance);
+      $('bettor-balance').textContent = fmt(accountBalance);
+      if (showMessage) $('account-message').textContent = `Balance checked for ${result.name}.`;
+    } catch (e) {
+      accountBalance = null;
+      $('bettor-balance').textContent = 'Unavailable';
+      $('account-message').textContent = e.message;
+    }
+  }
+
+  async function registerPlayer() {
+    const name = $('bettor-name').value.trim();
+    const pin = $('bettor-pin').value.trim();
+    if (!name) { $('account-message').textContent = 'Enter your name first.'; $('bettor-name').focus(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { $('account-message').textContent = 'Choose a 4-digit PIN.'; $('bettor-pin').focus(); return; }
+    $('account-message').textContent = 'Registering…';
+    try {
+      const result = await api('rpc/chicago_register_player', {
+        method: 'POST',
+        body: JSON.stringify({ p_name: name, p_pin: pin }),
+      });
+      $('account-message').textContent = `Account registered for ${result.name}. Your verified donation will be credited by the organiser.`;
+      await checkBalance(false);
+    } catch (e) {
+      $('account-message').textContent = e.message;
+    }
+  }
+
+  async function placeBet(marketId, pick) {
+    const name = $('bettor-name').value.trim();
+    const pin = $('bettor-pin').value.trim();
+    const stake = Number($('stake-' + marketId).value);
+    const market = markets.find((m) => m.id === marketId);
+    const pickName = pick === 'a' ? market.option_a : market.option_b;
+    if (!name) { $('bet-message').textContent = 'Enter your account name first.'; $('bettor-name').focus(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { $('bet-message').textContent = 'Enter your 4-digit PIN.'; $('bettor-pin').focus(); return; }
+    if (!Number.isFinite(stake) || stake <= 0) { $('bet-message').textContent = 'Enter a stake greater than zero.'; return; }
+    if (!confirm(`Bet ${fmt(stake)} on ${pickName}?`)) return;
+    $('bet-message').textContent = 'Placing bet…';
+    try {
+      const result = await api('rpc/chicago_place_bet', {
+        method: 'POST',
+        body: JSON.stringify({ p_name: name, p_pin: pin, p_market: marketId, p_pick: pick, p_stake: stake }),
+      });
+      $('bet-message').textContent = `Placed ${fmt(stake)} on ${pickName}. ${fmt(result.left)} remains available.`;
+      await load();
+      await checkBalance(false);
+    } catch (e) {
+      $('bet-message').textContent = e.message;
+    }
+  }
+
+  $('register-player').addEventListener('click', registerPlayer);
+  $('check-balance').addEventListener('click', () => checkBalance());
+  $('bettor-name').addEventListener('input', () => {
+    accountBalance = null;
+    $('bettor-balance').textContent = 'Check your balance';
+  });
+  $('bettor-pin').addEventListener('input', () => {
+    accountBalance = null;
+    $('bettor-balance').textContent = 'Check your balance';
+  });
+  $('markets').addEventListener('click', (event) => {
+    const button = event.target.closest('button.pick');
+    if (button && !button.disabled) placeBet(button.dataset.market, button.dataset.pick);
+  });
+
+  load();
+  setInterval(() => { if (connected) load(); }, 20000);
+  </script>
+</body>
+</html>
