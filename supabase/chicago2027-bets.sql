@@ -1,6 +1,6 @@
 -- =========================================================
 -- Chicago 2027 Stumble Bookies
--- Run once in Supabase > SQL Editor for the existing project.
+-- Run once in Supabase > SQL Editor for the Chicago2027 project.
 -- All objects are prefixed chicago_ so they do not touch the
 -- Greenwich Grind tables.
 -- =========================================================
