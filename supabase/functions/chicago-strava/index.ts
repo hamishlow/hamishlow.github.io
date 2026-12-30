@@ -290,6 +290,11 @@ async function syncMileage(request: Request): Promise<Response> {
     return jsonResponse({ error: "Unauthorized." }, 401);
   }
 
+  const requestedRunner = new URL(request.url).searchParams.get("runner") || "both";
+  if (requestedRunner !== "both" && !isRunner(requestedRunner)) {
+    return jsonResponse({ error: "Runner must be both, Ben, or Hamish." }, 400);
+  }
+  const runners = requestedRunner === "both" ? RUNNERS : [requestedRunner];
   const raceDate = Deno.env.get("CHICAGO_RACE_DATE");
   if (raceDate && !validRaceDate(raceDate)) {
     return jsonResponse({ error: "CHICAGO_RACE_DATE must be a valid race date in YYYY-MM-DD format." }, 500);
@@ -298,17 +303,22 @@ async function syncMileage(request: Request): Promise<Response> {
     "chicago_strava_connections?select=*&order=runner",
   );
   if (!connections) throw new Error("Could not read Strava connections.");
-  const missing = RUNNERS.filter((runner) => !connections.some((connection) => connection.runner === runner));
+  const missing = runners.filter((runner) => !connections.some((connection) => connection.runner === runner));
   if (missing.length) {
-    return jsonResponse({ error: `Connect both Strava accounts first. Missing: ${missing.join(", ")}.` }, 409);
+    return jsonResponse({ error: `Connect the selected Strava account first. Missing: ${missing.join(", ")}.` }, 409);
   }
 
   const totals: Array<{ runner: Runner; training_miles?: number }> = [];
-  for (const runner of RUNNERS) {
-    const connection = connections.find((item) => item.runner === runner)!;
+  for (const runner of runners) {
+    const connection = connections.find((item) => item.runner === runner);
+    if (!connection) throw new Error(`Could not find the ${runner} Strava connection.`);
     totals.push(await syncRunner(connection, raceDate));
   }
-  return jsonResponse({ ok: true, totals });
+  return jsonResponse({
+    ok: true,
+    totals,
+    missing_runners: RUNNERS.filter((runner) => !connections.some((connection) => connection.runner === runner)),
+  });
 }
 
 Deno.serve(async (request: Request) => {

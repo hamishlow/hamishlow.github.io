@@ -4,6 +4,16 @@ on:
   schedule:
     - cron: "0 12 1 * *"
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner to sync (scheduled runs always sync both)
+        required: true
+        type: choice
+        options:
+          - both
+          - Hamish
+          - Ben
+        default: both
 
 permissions:
   contents: read
@@ -19,12 +29,20 @@ jobs:
       - name: Update Ben's and Hamish's mileage from Strava
         env:
           SYNC_SECRET: ${{ secrets.CHICAGO_STRAVA_SYNC_SECRET }}
+          SYNC_RUNNER: ${{ inputs.runner || 'both' }}
         run: |
           if [ -z "$SYNC_SECRET" ]; then
             echo "Missing the CHICAGO_STRAVA_SYNC_SECRET repository secret."
             exit 1
           fi
+          case "$SYNC_RUNNER" in
+            both|Ben|Hamish) ;;
+            *)
+              echo "Invalid runner selection: $SYNC_RUNNER"
+              exit 1
+              ;;
+          esac
           curl --fail-with-body --silent --show-error \
             --request POST \
             --header "x-sync-secret: $SYNC_SECRET" \
-            "https://wxadpuqutnzxtlvimfve.supabase.co/functions/v1/chicago-strava?action=sync"
+            "https://wxadpuqutnzxtlvimfve.supabase.co/functions/v1/chicago-strava?action=sync&runner=$SYNC_RUNNER"

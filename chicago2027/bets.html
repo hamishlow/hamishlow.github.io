@@ -386,7 +386,13 @@
       <path class="mileage-line mileage-line-ben" d="${pathFor(series.Ben)}"></path>
       <path class="mileage-line mileage-line-hamish" d="${pathFor(series.Hamish)}"></path>`;
     svg.removeAttribute('hidden');
-    $('mileage-chart-message').textContent = 'Miles';
+    const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
+    const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
+    $('mileage-chart-message').textContent = missingRunners.length
+      ? `2026 mileage for ${missingRunners.join(' and ')} will appear after ${missingRunners.length === 1
+        ? `${missingRunners[0]}’s Strava account is`
+        : 'their Strava accounts are'} connected and synced.`
+      : 'Miles';
   }
 
   async function loadMileageChart() {
