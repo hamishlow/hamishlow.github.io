@@ -39,7 +39,7 @@
           <article class="rule-card">
             <span class="rule-number">01</span>
             <h3>Donate to Special Children&rsquo;s Charities</h3>
-            <p>Register here using the same name you’ll use for your donation. Once it’s confirmed, matching Stumble Pounds will be added to your balance: £1 or $1 gives you 1 S£.</p>
+            <p>Register here and use that name when you tell the organiser what you donated. The organiser will add matching Stumble Pounds based on your report: £1 or $1 gives you 1 S£. This works on trust.</p>
           </article>
           <article class="rule-card">
             <span class="rule-number">02</span>
@@ -59,7 +59,7 @@
         <div class="account-panel">
           <div class="account-copy">
             <h2 id="account-title">Register or<br><em>check your balance.</em></h2>
-            <p>After registering and making a donation, your verified donation amount will be credited by the organiser.</p>
+            <p>After registering and donating, tell the organiser the amount. They’ll credit matching Stumble Pounds based on your report; donations aren’t independently verified.</p>
           </div>
           <div class="account-form">
             <label for="bettor-name">Your name</label>
@@ -471,7 +471,7 @@
         method: 'POST',
         body: JSON.stringify({ p_name: name, p_pin: pin }),
       });
-      $('account-message').textContent = `Account registered for ${result.name}. Your verified donation will be credited by the organiser.`;
+      $('account-message').textContent = `Account registered for ${result.name}. After donating, tell the organiser the amount so they can credit your matching Stumble Pounds.`;
       await checkBalance(false);
     } catch (e) {
       $('account-message').textContent = e.message;
