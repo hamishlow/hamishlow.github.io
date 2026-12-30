@@ -397,7 +397,7 @@ values
    'Yes', 'No', null, false, 2),
   ('training-miles',
    'Will Hamish log more training miles than Ben?',
-   'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Totals will be updated monthly; the activity-log source will be agreed before betting opens. A tie resolves No.',
+   'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Totals will be updated weekly; the activity-log source will be agreed before betting opens. A tie resolves No.',
    'Yes', 'No', null, false, 3),
   ('ben-finish',
    'Will Ben finish the Chicago Marathon?',
@@ -410,7 +410,7 @@ values
 on conflict (id) do nothing;
 
 update public.chicago_markets
-set details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Both totals will sync from Strava monthly. A tie resolves No.'
+set details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Both totals will sync from Strava weekly. A tie resolves No.'
 where id = 'training-miles';
 
 insert into public.chicago_training_mileage (runner, miles, updated_at)
@@ -425,7 +425,7 @@ on conflict (runner) do nothing;
 -- insert into public.chicago_credits (player, amount, currency, receipt_ref)
 -- values ('Supporter Name', 25.00, 'GBP', 'unique-receipt-reference');
 
--- Update cumulative mileage totals each month (miles from 1 Jan 2027):
+-- Update cumulative mileage totals weekly (miles from 1 Jan 2027):
 -- update public.chicago_training_mileage
 -- set miles = 123.45, updated_at = now()
 -- where runner = 'Hamish';

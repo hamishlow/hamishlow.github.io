@@ -2,7 +2,7 @@ name: Chicago Strava mileage sync
 
 on:
   schedule:
-    - cron: "0 12 1 * *"
+    - cron: "0 7 * * 1"
   workflow_dispatch:
     inputs:
       runner:
@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: chicago-strava-monthly-sync
+  group: chicago-strava-weekly-sync
   cancel-in-progress: false
 
 jobs:

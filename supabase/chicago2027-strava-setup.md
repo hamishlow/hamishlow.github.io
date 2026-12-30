@@ -2,7 +2,7 @@
 
 The Bookies page plots Ben's and Hamish's cumulative daily running miles for 2026. Each runner must authorize their own Strava account. The integration requests read access only and stores OAuth tokens in private Supabase tables; the public chart exposes daily running distances for 2026.
 
-The monthly sync also updates each runner's 2027 training total after `CHICAGO_RACE_DATE` is configured. Until then, it refreshes the 2026 chart but leaves the 2027 totals unchanged.
+The weekly sync also updates each runner's 2027 training total after `CHICAGO_RACE_DATE` is configured. Until then, it refreshes the 2026 chart but leaves the 2027 totals unchanged.
 
 ## One-time setup
 
@@ -90,7 +90,7 @@ The monthly sync also updates each runner's 2027 training total after `CHICAGO_R
 
    Repeat with `$runner = "Hamish"` and authorize with Hamish's Strava account.
 
-5. Add a GitHub Actions repository secret named `CHICAGO_STRAVA_SYNC_SECRET` with the same value configured in Supabase. To test one account before both are connected, run **Chicago Strava mileage sync** manually from the Actions tab and choose that runner (for example, **Hamish**). Once both accounts are authorized, choose **both** to sync both runners. Scheduled monthly runs always sync both accounts and will report an error if either is missing.
+5. Add a GitHub Actions repository secret named `CHICAGO_STRAVA_SYNC_SECRET` with the same value configured in Supabase. To test one account before both are connected, run **Chicago Strava mileage sync** manually from the Actions tab and choose that runner (for example, **Hamish**). Once both accounts are authorized, choose **both** to sync both runners. Scheduled weekly runs sync both accounts every Monday at 1:00 a.m. CST (07:00 UTC) and will report an error if either is missing.
 
 6. Before the 2027 mileage competition begins, set the official race date in the Supabase Edge Function secrets as `CHICAGO_RACE_DATE=YYYY-MM-DD`. Until it is set, syncs do not change the 2027 totals. Once set, 2027 totals include runs from 1 January up to but not including race day.
 
