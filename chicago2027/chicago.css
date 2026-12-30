@@ -103,6 +103,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .donate-heading { display: flex; justify-content: space-between; align-items: end; gap: 45px; margin-bottom: 36px; }
 .donate-heading h2 { margin-bottom: 0; }
 .donate-heading > p { max-width: 360px; margin-bottom: 8px; color: var(--muted); }
+.donation-story { max-width: 880px; margin: 0 0 34px; color: #53676a; line-height: 1.75; }
 .donation-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .donation-card { padding: 28px; border: 1px solid var(--line); background: #fbfaf6; }
 .country-tag { color: #718980; font-size: .64rem; font-weight: 700; letter-spacing: .16em; }
