@@ -396,8 +396,8 @@ values
    'Yes only if both finish and Ben’s official chip time is more than 30 minutes faster. Exactly 30 minutes or less resolves No.',
    'Yes', 'No', null, false, 2),
   ('training-miles',
-   'Will Hamish log more training miles than Ben?',
-   'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Totals will be updated weekly; the activity-log source will be agreed before betting opens. A tie resolves No.',
+   'Will Ben run at least 40% more training miles than Hamish?',
+   'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
    'Yes', 'No', null, false, 3),
   ('ben-finish',
    'Will Ben finish the Chicago Marathon?',
@@ -410,7 +410,8 @@ values
 on conflict (id) do nothing;
 
 update public.chicago_markets
-set details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Both totals will sync from Strava weekly. A tie resolves No.'
+set title = 'Will Ben run at least 40% more training miles than Hamish?',
+    details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.'
 where id = 'training-miles';
 
 insert into public.chicago_training_mileage (runner, miles, updated_at)

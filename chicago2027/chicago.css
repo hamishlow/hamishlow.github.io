@@ -256,17 +256,23 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .mileage-chart-legend i { width: 18px; height: 3px; border-radius: 2px; }
 .mileage-legend-ben { background: #cf7c46; }
 .mileage-legend-hamish { background: #527d65; }
+.mileage-legend-hamish-target { height: 0 !important; border-top: 2px dotted #527d65; border-radius: 0 !important; }
 .mileage-chart-scroll { overflow-x: auto; }
 .mileage-chart { display: block; width: 100%; min-width: 620px; height: auto; margin-top: 8px; overflow: visible; }
 .mileage-chart[hidden] { display: none; }
 .chart-grid-line { stroke: #dfe5df; stroke-width: 1; }
+.chart-zero-line { stroke: #84958c; stroke-width: 1.5; }
 .chart-month-line { stroke: #edf0eb; stroke-width: 1; }
 .chart-axis-label { fill: #627377; font: 12px var(--sans); }
 .mileage-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .mileage-line-ben { stroke: #cf7c46; }
 .mileage-line-hamish { stroke: #527d65; }
+.mileage-line-hamish-target { stroke: #527d65; stroke-dasharray: 1 6; }
 .mileage-weekly-bar-ben { fill: #cf7c46; }
 .mileage-weekly-bar-hamish { fill: #527d65; }
+.mileage-legend-difference-hamish, .mileage-legend-difference-ben { width: 10px !important; height: 10px !important; border-radius: 1px !important; }
+.mileage-legend-difference-hamish { background: #527d65; }
+.mileage-legend-difference-ben { background: #cf7c46; }
 .leaderboard-section { padding-top: 35px !important; }
 .leaderboard-section h2 { font-size: 2.4rem; }
 .feed-section { padding-top: 15px !important; }
