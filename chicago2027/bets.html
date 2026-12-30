@@ -471,25 +471,32 @@
       const pairWidth = barWidth * 2 + barGap;
       const xBen = center - pairWidth / 2;
       const xHamish = xBen + barWidth + barGap;
-      for (const [runner, value, xPos, className] of [
-        ['Ben', totals.Ben[week], xBen, 'mileage-weekly-bar-ben'],
-        ['Hamish', totals.Hamish[week], xHamish, 'mileage-weekly-bar-hamish'],
+      for (const [value, xPos, className, color] of [
+        [totals.Ben[week], xBen, 'mileage-weekly-bar-ben', '#cf7c46'],
+        [totals.Hamish[week], xHamish, 'mileage-weekly-bar-hamish', '#527d65'],
       ]) {
         const barY = y(value);
-        bars.push(`<rect class="mileage-weekly-bar ${className}" x="${xPos.toFixed(2)}" y="${barY.toFixed(2)}" width="${barWidth.toFixed(2)}" height="${(top + plotHeight - barY).toFixed(2)}"></rect>`);
-      }
-      if (week % 4 === 0) {
-        labels.push(`<text class="chart-axis-label" x="${center.toFixed(2)}" y="${height - 25}" text-anchor="middle">W${String(week + 1).padStart(2, '0')}</text>`);
+        bars.push(`<rect class="mileage-weekly-bar ${className}" fill="${color}" x="${xPos.toFixed(2)}" y="${barY.toFixed(2)}" width="${barWidth.toFixed(2)}" height="${(top + plotHeight - barY).toFixed(2)}"></rect>`);
       }
     }
 
+    for (let month = 0; month < 12; month++) {
+      const monthDate = new Date(Date.UTC(2026, month, 1));
+      const monday = new Date(monthDate);
+      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+      const week = weekIndexes.get(monday.toISOString().slice(0, 10));
+      const center = left + groupWidth * (week + 0.5);
+      const label = monthDate.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
+      labels.push(`<text class="chart-axis-label" x="${center.toFixed(2)}" y="${height - 25}" text-anchor="middle">${label}</text>`);
+    }
+
     svg.innerHTML = `<title id="weekly-mileage-chart-title">Ben and Hamish’s weekly running mileage in 2026</title>
-      <desc id="weekly-mileage-chart-description">Grouped bars show each runner’s total miles for Monday-to-Sunday weeks in 2026.</desc>
+      <desc id="weekly-mileage-chart-description">Grouped bars show each runner’s total miles for Monday-to-Sunday weeks, with month labels along the horizontal axis.</desc>
       <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Miles per week</text>
       ${grid.join('')}
       ${bars.join('')}
       ${labels.join('')}
-      <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Week of 2026</text>`;
+      <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Month in 2026</text>`;
     svg.removeAttribute('hidden');
 
     const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
