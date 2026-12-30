@@ -100,17 +100,35 @@
         <p id="bet-message" class="bet-message" role="status"></p>
       </section>
 
-      <section class="section mileage-section" aria-labelledby="mileage-title">
+      <section id="training-race" class="section mileage-section" aria-labelledby="mileage-title">
         <div class="section-label"><span>04</span> THE TRAINING RACE</div>
         <div class="mileage-heading">
           <div>
             <h2 id="mileage-title">Miles on the<br><em>road to Chicago.</em></h2>
-            <p>Training mileage is counted from midnight on 1 January 2027 through the day before race day. Totals will be updated monthly; the activity-log source will be agreed before betting opens.</p>
+            <p>Training mileage is counted from 1 January 2027 through the day before race day. Ben’s and Hamish’s totals will sync from Strava monthly. The chart below shows each runner’s cumulative 2026 mileage.</p>
           </div>
           <span class="status-pill">MONTHLY TOTALS</span>
         </div>
+        <p id="strava-message" class="form-message" role="status"></p>
         <div id="mileage-totals" class="mileage-grid">
           <p class="muted">Loading mileage totals…</p>
+        </div>
+        <div class="mileage-chart-panel">
+          <div class="mileage-chart-heading">
+            <h3>2026 training miles</h3>
+            <p>Cumulative running mileage by date, imported from Strava.</p>
+          </div>
+          <div class="mileage-chart-legend" aria-label="Chart legend">
+            <span><i class="mileage-legend-ben"></i>Ben</span>
+            <span><i class="mileage-legend-hamish"></i>Hamish</span>
+          </div>
+          <p id="mileage-chart-message" class="muted" role="status">Loading 2026 mileage history…</p>
+          <div class="mileage-chart-scroll">
+            <svg id="mileage-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="mileage-chart-title mileage-chart-description" hidden>
+              <title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
+              <desc id="mileage-chart-description">A line chart showing cumulative running miles by date for Ben and Hamish.</desc>
+            </svg>
+          </div>
         </div>
       </section>
 
@@ -159,6 +177,7 @@
   let markets = [];
   let bets = [];
   let mileage = [];
+  let mileageHistory = [];
   let leaderboard = [];
   let accountBalance = null;
   let connected = false;
@@ -295,9 +314,89 @@
       return `<article class="mileage-card">
         <span>${esc(row.runner)}</span>
         <strong>${Number(row.miles).toLocaleString('en-GB', { maximumFractionDigits: 2 })}</strong>
-        <small>miles · updated ${esc(updated)}</small>
+        <small>miles · ${row.source === 'strava' ? 'Strava · ' : ''}updated ${esc(updated)}</small>
       </article>`;
     }).join('');
+  }
+
+  function renderMileageChart() {
+    const svg = $('mileage-chart');
+    if (!mileageHistory.length) {
+      svg.setAttribute('hidden', '');
+      $('mileage-chart-message').textContent = '2026 Strava mileage will appear after both accounts are connected and synced.';
+      return;
+    }
+
+    const width = 900;
+    const height = 360;
+    const left = 64;
+    const right = 22;
+    const top = 18;
+    const bottom = 54;
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+    const byRunner = { Ben: new Map(), Hamish: new Map() };
+    for (const row of mileageHistory) {
+      if ((row.runner === 'Ben' || row.runner === 'Hamish')
+        && Number.isFinite(Number(row.miles))) {
+        byRunner[row.runner].set(row.activity_date, Math.max(0, Number(row.miles)));
+      }
+    }
+
+    const series = {};
+    for (const runner of ['Ben', 'Hamish']) {
+      let total = 0;
+      series[runner] = Array.from({ length: 365 }, (_, day) => {
+        const date = new Date(Date.UTC(2026, 0, day + 1)).toISOString().slice(0, 10);
+        total += byRunner[runner].get(date) || 0;
+        return total;
+      });
+    }
+    const maxMiles = Math.max(...series.Ben, ...series.Hamish, 1);
+    const rawStep = maxMiles / 4;
+    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const normalized = rawStep / magnitude;
+    const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
+    const maxY = step * 4;
+    const y = (value) => top + plotHeight * (1 - value / maxY);
+    const x = (day) => left + plotWidth * day / 364;
+    const grid = [];
+
+    for (let tick = 0; tick <= 4; tick++) {
+      const value = tick * step;
+      const yPos = y(value);
+      grid.push(`<line class="chart-grid-line" x1="${left}" y1="${yPos}" x2="${width - right}" y2="${yPos}"></line>`);
+      grid.push(`<text class="chart-axis-label" x="${left - 10}" y="${yPos + 4}" text-anchor="end">${value.toLocaleString('en-GB')}</text>`);
+    }
+    for (let month = 0; month < 12; month += 2) {
+      const dayIndex = Math.floor((Date.UTC(2026, month, 1) - Date.UTC(2026, 0, 1)) / 86400000);
+      const xPos = x(dayIndex);
+      grid.push(`<line class="chart-month-line" x1="${xPos}" y1="${top}" x2="${xPos}" y2="${top + plotHeight}"></line>`);
+      grid.push(`<text class="chart-axis-label" x="${xPos}" y="${height - 25}" text-anchor="middle">${new Date(Date.UTC(2026, month, 1)).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>`);
+    }
+
+    const pathFor = (values) => values.map((value, day) =>
+      `${day === 0 ? 'M' : 'L'}${x(day).toFixed(2)},${y(value).toFixed(2)}`
+    ).join(' ');
+    svg.innerHTML = `<title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
+      <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026.</desc>
+      <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Cumulative miles</text>
+      ${grid.join('')}
+      <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Date</text>
+      <path class="mileage-line mileage-line-ben" d="${pathFor(series.Ben)}"></path>
+      <path class="mileage-line mileage-line-hamish" d="${pathFor(series.Hamish)}"></path>`;
+    svg.removeAttribute('hidden');
+    $('mileage-chart-message').textContent = 'Miles';
+  }
+
+  async function loadMileageChart() {
+    try {
+      mileageHistory = await api('chicago_training_daily?select=runner,activity_date,miles&order=activity_date,runner');
+      renderMileageChart();
+    } catch (e) {
+      $('mileage-chart').setAttribute('hidden', '');
+      $('mileage-chart-message').textContent = 'Could not load 2026 mileage history: ' + e.message;
+    }
   }
 
   function renderAll() {
@@ -415,7 +514,20 @@
     if (button && !button.disabled) placeBet(button.dataset.market, button.dataset.pick);
   });
 
+  const stravaStatus = new URLSearchParams(window.location.search).get('strava');
+  if (stravaStatus === 'connected') {
+    const runner = new URLSearchParams(window.location.search).get('runner');
+    $('strava-message').textContent = `${runner === 'Ben' ? 'Ben' : 'Hamish'}’s Strava account is connected.`;
+  } else if (stravaStatus === 'denied') {
+    const runner = new URLSearchParams(window.location.search).get('runner');
+    $('strava-message').textContent = `${runner === 'Ben' ? 'Ben' : 'Hamish'}’s Strava access was not approved; mileage totals remain unchanged.`;
+  } else if (stravaStatus === 'error') {
+    $('strava-message').textContent = 'Strava could not be connected. Check the Supabase function logs and try again.';
+  }
+  if (stravaStatus) history.replaceState(null, '', window.location.pathname + window.location.hash);
+
   load();
+  loadMileageChart();
   setInterval(() => { if (connected) load(); }, 20000);
   </script>
 </body>

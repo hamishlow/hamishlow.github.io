@@ -1,0 +1,4 @@
+project_id = "wxadpuqutnzxtlvimfve"
+
+[functions.chicago-strava]
+verify_jwt = false

@@ -48,7 +48,56 @@ create table if not exists public.chicago_bets (
 create table if not exists public.chicago_training_mileage (
   runner      text primary key check (runner in ('Ben', 'Hamish')),
   miles       numeric(10, 2) not null default 0 check (miles >= 0),
+  source      text not null default 'manual' check (source in ('manual', 'strava')),
   updated_at  timestamptz not null default now()
+);
+
+alter table public.chicago_training_mileage
+  add column if not exists source text not null default 'manual'
+  check (source in ('manual', 'strava'));
+
+create table if not exists public.chicago_strava_connections (
+  runner         text not null,
+  athlete_id     bigint not null,
+  access_token   text not null,
+  refresh_token  text not null,
+  expires_at     bigint not null,
+  granted_scope  text not null,
+  updated_at     timestamptz not null default now()
+);
+
+alter table public.chicago_strava_connections add column if not exists runner text;
+update public.chicago_strava_connections set runner = 'Hamish' where runner is null;
+alter table public.chicago_strava_connections
+  drop constraint if exists chicago_strava_connections_pkey;
+alter table public.chicago_strava_connections drop column if exists id;
+alter table public.chicago_strava_connections alter column runner set not null;
+alter table public.chicago_strava_connections
+  add constraint chicago_strava_connections_pkey primary key (runner);
+alter table public.chicago_strava_connections
+  drop constraint if exists chicago_strava_connections_runner_check;
+alter table public.chicago_strava_connections
+  add constraint chicago_strava_connections_runner_check check (runner in ('Ben', 'Hamish'));
+
+create table if not exists public.chicago_strava_oauth_state (
+  state       text primary key,
+  runner      text not null check (runner in ('Ben', 'Hamish')),
+  expires_at  timestamptz not null
+);
+
+alter table public.chicago_strava_oauth_state add column if not exists runner text;
+delete from public.chicago_strava_oauth_state where runner is null;
+alter table public.chicago_strava_oauth_state alter column runner set not null;
+alter table public.chicago_strava_oauth_state
+  drop constraint if exists chicago_strava_oauth_state_runner_check;
+alter table public.chicago_strava_oauth_state
+  add constraint chicago_strava_oauth_state_runner_check check (runner in ('Ben', 'Hamish'));
+
+create table if not exists public.chicago_training_daily (
+  runner         text not null check (runner in ('Ben', 'Hamish')),
+  activity_date  date not null check (activity_date >= date '2026-01-01' and activity_date < date '2027-01-01'),
+  miles          numeric(10, 2) not null check (miles >= 0),
+  primary key (runner, activity_date)
 );
 
 alter table public.chicago_markets enable row level security;
@@ -56,6 +105,9 @@ alter table public.chicago_players enable row level security;
 alter table public.chicago_credits enable row level security;
 alter table public.chicago_bets enable row level security;
 alter table public.chicago_training_mileage enable row level security;
+alter table public.chicago_strava_connections enable row level security;
+alter table public.chicago_strava_oauth_state enable row level security;
+alter table public.chicago_training_daily enable row level security;
 
 drop policy if exists "Chicago markets are public" on public.chicago_markets;
 create policy "Chicago markets are public"
@@ -69,11 +121,22 @@ drop policy if exists "Chicago mileage is public" on public.chicago_training_mil
 create policy "Chicago mileage is public"
   on public.chicago_training_mileage for select using (true);
 
+drop policy if exists "Chicago daily mileage is public" on public.chicago_training_daily;
+create policy "Chicago daily mileage is public"
+  on public.chicago_training_daily for select using (true);
+
 revoke all on public.chicago_players, public.chicago_credits from public, anon, authenticated;
 revoke all on public.chicago_markets, public.chicago_bets,
   public.chicago_training_mileage from public, anon, authenticated;
+revoke all on public.chicago_strava_connections,
+  public.chicago_strava_oauth_state from public, anon, authenticated;
+revoke all on public.chicago_training_daily from public, anon, authenticated;
+grant all on public.chicago_strava_connections,
+  public.chicago_strava_oauth_state to service_role;
+grant all on public.chicago_training_daily to service_role;
 grant select on public.chicago_markets, public.chicago_bets,
   public.chicago_training_mileage to anon, authenticated;
+grant select on public.chicago_training_daily to anon, authenticated;
 
 -- Public leaderboard: share balances and stakes, but not donation amounts.
 create or replace view public.chicago_leaderboard as
@@ -258,6 +321,69 @@ grant execute on function public.chicago_register_player(text, text) to anon, au
 grant execute on function public.chicago_player_balance(text, text) to anon, authenticated;
 grant execute on function public.chicago_place_bet(text, text, text, text, numeric) to anon, authenticated;
 
+drop function if exists public.chicago_consume_strava_state(text);
+create function public.chicago_consume_strava_state(p_state text)
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_runner text;
+begin
+  delete from public.chicago_strava_oauth_state
+  where state = p_state and expires_at > now()
+  returning runner into v_runner;
+  return v_runner;
+end;
+$$;
+
+revoke all on function public.chicago_consume_strava_state(text) from public, anon, authenticated;
+grant execute on function public.chicago_consume_strava_state(text) to service_role;
+
+create or replace function public.chicago_replace_strava_mileage(
+  p_runner text,
+  p_daily jsonb,
+  p_training_miles numeric
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_runner is null or p_runner not in ('Ben', 'Hamish') then
+    raise exception 'Invalid runner.';
+  end if;
+  if p_daily is null or jsonb_typeof(p_daily) <> 'array' then
+    raise exception 'Daily mileage must be a JSON array.';
+  end if;
+  if p_training_miles is not null and p_training_miles < 0 then
+    raise exception 'Training mileage must be non-negative.';
+  end if;
+
+  delete from public.chicago_training_daily
+  where runner = p_runner and activity_date >= date '2026-01-01' and activity_date < date '2027-01-01';
+
+  insert into public.chicago_training_daily (runner, activity_date, miles)
+  select p_runner, x.activity_date, x.miles
+  from jsonb_to_recordset(p_daily) as x(activity_date date, miles numeric)
+  where x.activity_date >= date '2026-01-01'
+    and x.activity_date < date '2027-01-01'
+    and x.miles >= 0;
+
+  if p_training_miles is not null then
+    insert into public.chicago_training_mileage (runner, miles, source, updated_at)
+    values (p_runner, round(p_training_miles, 2), 'strava', now())
+    on conflict (runner) do update
+    set miles = excluded.miles, source = excluded.source, updated_at = excluded.updated_at;
+  end if;
+end;
+$$;
+
+revoke all on function public.chicago_replace_strava_mileage(text, jsonb, numeric) from public, anon, authenticated;
+grant execute on function public.chicago_replace_strava_mileage(text, jsonb, numeric) to service_role;
+
 insert into public.chicago_markets
   (id, title, details, option_a, option_b, closes_at, is_open, sort)
 values
@@ -282,6 +408,10 @@ values
    'Yes if Hamish is recorded as an official finisher; a non-start or DNF resolves No.',
    'Yes', 'No', null, false, 5)
 on conflict (id) do nothing;
+
+update public.chicago_markets
+set details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Both totals will sync from Strava monthly. A tie resolves No.'
+where id = 'training-miles';
 
 insert into public.chicago_training_mileage (runner, miles, updated_at)
 values ('Ben', 0, '2027-01-01 00:00:00-06'),

@@ -1,0 +1,30 @@
+name: Chicago Strava mileage sync
+
+on:
+  schedule:
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chicago-strava-monthly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update Ben's and Hamish's mileage from Strava
+        env:
+          SYNC_SECRET: ${{ secrets.CHICAGO_STRAVA_SYNC_SECRET }}
+        run: |
+          if [ -z "$SYNC_SECRET" ]; then
+            echo "Missing the CHICAGO_STRAVA_SYNC_SECRET repository secret."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "x-sync-secret: $SYNC_SECRET" \
+            "https://wxadpuqutnzxtlvimfve.supabase.co/functions/v1/chicago-strava?action=sync"
