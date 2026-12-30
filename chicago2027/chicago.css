@@ -108,13 +108,16 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .country-tag { color: #718980; font-size: .64rem; font-weight: 700; letter-spacing: .16em; }
 .donation-card h3 { margin: 13px 0 8px; font: 600 1.55rem var(--serif); }
 .donation-card p { min-height: 50px; color: var(--muted); font-size: .88rem; }
+.donation-card .button-dark { cursor: pointer; opacity: 1; }
+.donation-card .button-dark:hover { background: #285056; }
 .donation-footnote { margin: 15px 0 0; color: #748184; font-size: .75rem; }
 
 .stumble-callout { display: flex; align-items: center; gap: 26px; padding: 38px max(6vw, calc((100vw - 1120px) / 2)); color: #f5f8ee; background: #66836f; }
 .coin-mark { display: grid; flex: 0 0 66px; width: 66px; height: 66px; place-items: center; border: 1px solid var(--lime); border-radius: 50%; color: var(--lime); font: 700 1.4rem var(--serif); }
-.stumble-callout > div:nth-child(2) { flex: 1; }
-.stumble-callout .eyebrow { margin-bottom: 6px; color: #d7edbe; font-size: .62rem; }
-.stumble-callout h2 { margin: 0 0 6px; color: #fff; font: 600 1.5rem var(--serif); letter-spacing: -.02em; }
+.stumble-callout-copy { flex: 1; }
+.stumble-callout .section-label { margin-bottom: 10px; color: #d7edbe; }
+.stumble-callout .section-label span { color: var(--lime); }
+.stumble-callout h2 { margin: 0 0 8px; color: #fff; font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.2 var(--serif); letter-spacing: -.02em; }
 .stumble-callout p:last-child { max-width: 690px; margin: 0; color: #e1e9df; font-size: .83rem; }
 .stumble-callout .button { flex: 0 0 auto; }
 
@@ -309,7 +312,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
   .donation-card p { min-height: auto; }
   .stumble-callout { align-items: flex-start; flex-wrap: wrap; padding: 30px 24px; }
   .coin-mark { flex-basis: 50px; width: 50px; height: 50px; }
-  .stumble-callout > div:nth-child(2) { flex-basis: calc(100% - 76px); }
+  .stumble-callout-copy { flex-basis: calc(100% - 76px); }
   .stumble-callout .button { margin-left: 76px; }
   .research-section { grid-template-columns: 1fr; gap: 8px; padding: 65px 24px; }
   .research-section .section-label { margin-bottom: 10px; }
