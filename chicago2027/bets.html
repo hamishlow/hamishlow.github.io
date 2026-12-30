@@ -116,7 +116,7 @@
         <div class="mileage-chart-panel">
           <div class="mileage-chart-heading">
             <h3>2026 training miles</h3>
-            <p>Cumulative running mileage by date, imported from Strava.</p>
+            <p>Cumulative running mileage by date, imported from Strava. Values above 1,000 miles are clipped.</p>
           </div>
           <div class="mileage-chart-legend" aria-label="Chart legend">
             <span><i class="mileage-legend-ben"></i>Ben</span>
@@ -352,12 +352,8 @@
         return total;
       });
     }
-    const maxMiles = Math.max(...series.Ben, ...series.Hamish, 1);
-    const rawStep = maxMiles / 4;
-    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-    const normalized = rawStep / magnitude;
-    const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
-    const maxY = step * 4;
+    const step = 250;
+    const maxY = 1000;
     const y = (value) => top + plotHeight * (1 - value / maxY);
     const x = (day) => left + plotWidth * day / 364;
     const grid = [];
@@ -379,12 +375,13 @@
       `${day === 0 ? 'M' : 'L'}${x(day).toFixed(2)},${y(value).toFixed(2)}`
     ).join(' ');
     svg.innerHTML = `<title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
-      <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026.</desc>
+      <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026. Values above 1,000 miles are clipped.</desc>
+      <defs><clipPath id="mileage-plot-clip"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"></rect></clipPath></defs>
       <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Cumulative miles</text>
       ${grid.join('')}
       <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Date</text>
-      <path class="mileage-line mileage-line-ben" d="${pathFor(series.Ben)}"></path>
-      <path class="mileage-line mileage-line-hamish" d="${pathFor(series.Hamish)}"></path>`;
+      <path class="mileage-line mileage-line-ben" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Ben)}"></path>
+      <path class="mileage-line mileage-line-hamish" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Hamish)}"></path>`;
     svg.removeAttribute('hidden');
     const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
     const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
