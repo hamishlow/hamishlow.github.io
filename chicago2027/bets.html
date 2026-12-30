@@ -766,13 +766,31 @@
         api('chicago_leaderboard?select=*'),
       ]);
       [markets, bets, mileage, leaderboard] = results;
-      markets = markets.map((market) => market.id === 'training-miles'
-        ? {
-          ...market,
-          title: 'Will Ben run at least 40% more training miles than Hamish?',
-          details: 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
-        }
-        : market);
+      const marketOrder = new Map([
+        ['ben-finish', 1],
+        ['hamish-finish', 2],
+        ['training-miles', 3],
+        ['hamish-pb', 4],
+        ['ben-margin', 5],
+      ]);
+      markets = markets
+        .map((market) => {
+          const sortedMarket = marketOrder.has(market.id)
+            ? { ...market, sort: marketOrder.get(market.id) }
+            : market;
+          if (market.id === 'training-miles') {
+            return {
+              ...sortedMarket,
+              title: 'Will Ben run at least 40% more training miles than Hamish?',
+              details: 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
+            };
+          }
+          if (market.id === 'hamish-pb') {
+            return { ...sortedMarket, title: 'Will Hamish beat Ben’s 4:11 marathon PB in his first marathon?' };
+          }
+          return sortedMarket;
+        })
+        .sort((a, b) => a.sort - b.sort);
       connected = true;
       renderAll();
     } catch (e) {

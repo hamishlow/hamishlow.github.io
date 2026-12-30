@@ -394,13 +394,13 @@ insert into public.chicago_markets
   (id, title, details, option_a, option_b, closes_at, is_open, sort)
 values
   ('hamish-pb',
-   'Will Hamish beat Ben’s previous marathon PB?',
+   'Will Hamish beat Ben’s 4:11 marathon PB in his first marathon?',
    'Yes if Hamish’s official chip time is under 4:11:00. A time of 4:11:00 or slower, or no official finish, resolves No.',
-   'Yes', 'No', null, false, 1),
+   'Yes', 'No', null, false, 4),
   ('ben-margin',
    'Will Ben finish more than 30 minutes ahead of Hamish?',
    'Yes only if both finish and Ben’s official chip time is more than 30 minutes faster. Exactly 30 minutes or less resolves No.',
-   'Yes', 'No', null, false, 2),
+   'Yes', 'No', null, false, 5),
   ('training-miles',
    'Will Ben run at least 40% more training miles than Hamish?',
    'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
@@ -408,17 +408,32 @@ values
   ('ben-finish',
    'Will Ben finish the Chicago Marathon?',
    'Yes if Ben is recorded as an official finisher; a non-start or DNF resolves No.',
-   'Yes', 'No', null, false, 4),
+   'Yes', 'No', null, false, 1),
   ('hamish-finish',
    'Will Hamish finish the Chicago Marathon?',
    'Yes if Hamish is recorded as an official finisher; a non-start or DNF resolves No.',
-   'Yes', 'No', null, false, 5)
+   'Yes', 'No', null, false, 2)
 on conflict (id) do nothing;
 
 update public.chicago_markets
 set title = 'Will Ben run at least 40% more training miles than Hamish?',
-    details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.'
+    details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
+    sort = 3
 where id = 'training-miles';
+
+update public.chicago_markets
+set title = 'Will Hamish beat Ben’s 4:11 marathon PB in his first marathon?',
+    sort = 4
+where id = 'hamish-pb';
+
+update public.chicago_markets
+set sort = case id
+  when 'ben-finish' then 1
+  when 'hamish-finish' then 2
+  when 'ben-margin' then 5
+  else sort
+end
+where id in ('ben-finish', 'hamish-finish', 'ben-margin');
 
 insert into public.chicago_training_mileage (runner, miles, updated_at)
 values ('Ben', 0, '2027-01-01 00:00:00-06'),
