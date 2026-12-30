@@ -96,93 +96,41 @@
           </table>
         </div>
         <p class="odds-note">Payouts shown are per S£1 staked, based on the pool right now. Odds change as bets are placed.</p>
+        <section id="training-race" class="mileage-section" aria-labelledby="mileage-title">
+          <div class="section-label"><span>04</span> THE TRAINING RACE</div>
+          <div class="mileage-heading">
+            <div>
+              <h2 id="mileage-title">Miles on the<br><em>road to Chicago.</em></h2>
+              <p>Ben’s and Hamish’s 2027 training totals sync from Strava weekly. The chart shows cumulative mileage so far and the next four weeks.</p>
+              <a class="inline-link" href="mileage-2026.html">See the 2026 training mileage charts <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <span class="status-pill">WEEKLY UPDATES</span>
+          </div>
+          <p id="strava-message" class="form-message" role="status"></p>
+          <div id="mileage-totals" class="mileage-grid">
+            <p class="muted">Loading mileage totals…</p>
+          </div>
+          <div class="mileage-chart-panel">
+            <div class="mileage-chart-heading">
+              <h3>2027 training miles</h3>
+              <p>Comparable cumulative mileage from Strava. The y-axis auto-scales as totals grow; the x-axis extends four weeks beyond today.</p>
+            </div>
+            <div class="mileage-chart-legend" aria-label="Chart legend">
+              <span><i class="mileage-legend-ben"></i>Ben</span>
+              <span><i class="mileage-legend-hamish"></i>Hamish</span>
+              <span><i class="mileage-legend-hamish-target"></i>Hamish &times; 1.4</span>
+            </div>
+            <p id="mileage-2027-chart-message" class="muted" role="status">Loading 2027 mileage history…</p>
+            <div class="mileage-chart-scroll">
+              <svg id="mileage-2027-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="mileage-2027-chart-title mileage-2027-chart-description" hidden>
+                <title id="mileage-2027-chart-title">Ben and Hamish’s cumulative running mileage in 2027</title>
+                <desc id="mileage-2027-chart-description">Daily cumulative mileage for Ben and Hamish, with a dotted Hamish times 1.4 reference line. The horizontal axis extends four weeks beyond today.</desc>
+              </svg>
+            </div>
+          </div>
+        </section>
         <div id="markets" class="market-grid"></div>
         <p id="bet-message" class="bet-message" role="status"></p>
-      </section>
-
-      <section id="training-race" class="section mileage-section" aria-labelledby="mileage-title">
-        <div class="section-label"><span>04</span> THE TRAINING RACE</div>
-        <div class="mileage-heading">
-          <div>
-            <h2 id="mileage-title">Miles on the<br><em>road to Chicago.</em></h2>
-            <p>Training mileage is counted from 1 January 2027 through the day before race day. Ben’s and Hamish’s totals will sync from Strava weekly. The charts compare their cumulative and weekly mileage in 2026 and 2027.</p>
-          </div>
-          <span class="status-pill">WEEKLY UPDATES</span>
-        </div>
-        <p id="strava-message" class="form-message" role="status"></p>
-        <div id="mileage-totals" class="mileage-grid">
-          <p class="muted">Loading mileage totals…</p>
-        </div>
-        <div class="mileage-chart-panel">
-          <div class="mileage-chart-heading">
-            <h3>2026 training miles</h3>
-            <p>Cumulative running mileage by date, imported from Strava. The y-axis auto-scales to include both runners and the dotted Hamish &times; 1.4 line.</p>
-          </div>
-          <div class="mileage-chart-legend" aria-label="Chart legend">
-            <span><i class="mileage-legend-ben"></i>Ben</span>
-            <span><i class="mileage-legend-hamish"></i>Hamish</span>
-            <span><i class="mileage-legend-hamish-target"></i>Hamish &times; 1.4</span>
-          </div>
-          <p id="mileage-chart-message" class="muted" role="status">Loading 2026 mileage history…</p>
-          <div class="mileage-chart-scroll">
-            <svg id="mileage-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="mileage-chart-title mileage-chart-description" hidden>
-              <title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
-              <desc id="mileage-chart-description">A line chart showing cumulative running miles by date for Ben and Hamish, plus a dotted line showing Hamish’s mileage multiplied by 1.4.</desc>
-            </svg>
-          </div>
-        </div>
-        <div class="mileage-chart-panel">
-          <div class="mileage-chart-heading">
-            <h3>2027 training miles</h3>
-            <p>Comparable cumulative mileage from Strava. The y-axis auto-scales as totals grow; the x-axis extends four weeks beyond today.</p>
-          </div>
-          <div class="mileage-chart-legend" aria-label="Chart legend">
-            <span><i class="mileage-legend-ben"></i>Ben</span>
-            <span><i class="mileage-legend-hamish"></i>Hamish</span>
-            <span><i class="mileage-legend-hamish-target"></i>Hamish &times; 1.4</span>
-          </div>
-          <p id="mileage-2027-chart-message" class="muted" role="status">Loading 2027 mileage history…</p>
-          <div class="mileage-chart-scroll">
-            <svg id="mileage-2027-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="mileage-2027-chart-title mileage-2027-chart-description" hidden>
-              <title id="mileage-2027-chart-title">Ben and Hamish’s cumulative running mileage in 2027</title>
-              <desc id="mileage-2027-chart-description">Daily cumulative mileage for Ben and Hamish, with a dotted Hamish times 1.4 reference line. The horizontal axis extends four weeks beyond today.</desc>
-            </svg>
-          </div>
-        </div>
-        <div class="mileage-chart-panel">
-          <div class="mileage-chart-heading">
-            <h3>Weekly miles in 2026</h3>
-            <p>Total miles run each Monday–Sunday week. The first and last weeks include only dates in 2026.</p>
-          </div>
-          <div class="mileage-chart-legend" aria-label="Chart legend">
-            <span><i class="mileage-legend-ben"></i>Ben</span>
-            <span><i class="mileage-legend-hamish"></i>Hamish</span>
-          </div>
-          <p id="weekly-chart-message" class="muted" role="status">Loading 2026 weekly mileage…</p>
-          <div class="mileage-chart-scroll">
-            <svg id="weekly-mileage-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="weekly-mileage-chart-title weekly-mileage-chart-description" hidden>
-              <title id="weekly-mileage-chart-title">Ben and Hamish’s weekly running mileage in 2026</title>
-              <desc id="weekly-mileage-chart-description">Grouped bars show each runner’s total miles for Monday-to-Sunday weeks in 2026.</desc>
-            </svg>
-          </div>
-        </div>
-        <div class="mileage-chart-panel">
-          <div class="mileage-chart-heading">
-            <h3>Weekly difference in 2026</h3>
-            <p>Hamish&rsquo;s weekly miles minus Ben&rsquo;s. Positive (green) means Hamish ran more; negative (orange) means Ben ran more.</p>
-          </div>
-          <div class="mileage-chart-legend" aria-label="Chart legend">
-            <span><i class="mileage-legend-difference-hamish"></i>Hamish ran more</span>
-            <span><i class="mileage-legend-difference-ben"></i>Ben ran more</span>
-          </div>
-          <p id="weekly-difference-chart-message" class="muted" role="status">Loading 2026 weekly mileage difference…</p>
-          <div class="mileage-chart-scroll">
-            <svg id="weekly-difference-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="weekly-difference-chart-title weekly-difference-chart-description" hidden>
-              <title id="weekly-difference-chart-title">Weekly mileage difference between Hamish and Ben in 2026</title>
-              <desc id="weekly-difference-chart-description">A diverging bar chart of Hamish’s weekly miles minus Ben’s. Positive values mean Hamish ran more; negative values mean Ben ran more.</desc>
-            </svg>
-          </div>
-        </div>
       </section>
 
       <section class="section leaderboard-section">
@@ -372,81 +320,6 @@
     }).join('');
   }
 
-  function renderMileageChart() {
-    const svg = $('mileage-chart');
-    if (!mileageHistory.length) {
-      svg.setAttribute('hidden', '');
-      $('mileage-chart-message').textContent = '2026 Strava mileage will appear after both accounts are connected and synced.';
-      return;
-    }
-
-    const width = 900;
-    const height = 360;
-    const left = 64;
-    const right = 22;
-    const top = 18;
-    const bottom = 54;
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-    const byRunner = { Ben: new Map(), Hamish: new Map() };
-    for (const row of mileageHistory) {
-      if ((row.runner === 'Ben' || row.runner === 'Hamish')
-        && Number.isFinite(Number(row.miles))) {
-        byRunner[row.runner].set(row.activity_date, Math.max(0, Number(row.miles)));
-      }
-    }
-
-    const series = {};
-    for (const runner of ['Ben', 'Hamish']) {
-      let total = 0;
-      series[runner] = Array.from({ length: 365 }, (_, day) => {
-        const date = new Date(Date.UTC(2026, 0, day + 1)).toISOString().slice(0, 10);
-        total += byRunner[runner].get(date) || 0;
-        return total;
-      });
-    }
-    const hamishTarget = series.Hamish.map((value) => value * 1.4);
-    const maxMiles = Math.max(...series.Ben, ...series.Hamish, ...hamishTarget);
-    const { step, max: maxY } = mileageAxisScale(maxMiles);
-    const y = (value) => top + plotHeight * (1 - value / maxY);
-    const x = (day) => left + plotWidth * day / 364;
-    const grid = [];
-
-    for (let tick = 0; tick <= 4; tick++) {
-      const value = tick * step;
-      const yPos = y(value);
-      grid.push(`<line class="chart-grid-line" x1="${left}" y1="${yPos}" x2="${width - right}" y2="${yPos}"></line>`);
-      grid.push(`<text class="chart-axis-label" x="${left - 10}" y="${yPos + 4}" text-anchor="end">${value.toLocaleString('en-GB')}</text>`);
-    }
-    for (let month = 0; month < 12; month += 2) {
-      const dayIndex = Math.floor((Date.UTC(2026, month, 1) - Date.UTC(2026, 0, 1)) / 86400000);
-      const xPos = x(dayIndex);
-      grid.push(`<line class="chart-month-line" x1="${xPos}" y1="${top}" x2="${xPos}" y2="${top + plotHeight}"></line>`);
-      grid.push(`<text class="chart-axis-label" x="${xPos}" y="${height - 25}" text-anchor="middle">${new Date(Date.UTC(2026, month, 1)).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>`);
-    }
-
-    const pathFor = (values) => values.map((value, day) =>
-      `${day === 0 ? 'M' : 'L'}${x(day).toFixed(2)},${y(value).toFixed(2)}`
-    ).join(' ');
-    svg.innerHTML = `<title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
-      <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026. The y-axis scales to include both runners and the dotted Hamish mileage multiplied by 1.4 reference.</desc>
-      <defs><clipPath id="mileage-plot-clip"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"></rect></clipPath></defs>
-      <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Cumulative miles</text>
-      ${grid.join('')}
-      <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Date</text>
-      <path class="mileage-line mileage-line-ben" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Ben)}"></path>
-      <path class="mileage-line mileage-line-hamish" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Hamish)}"></path>
-      <path class="mileage-line mileage-line-hamish-target" stroke="#527d65" stroke-dasharray="1 6" clip-path="url(#mileage-plot-clip)" d="${pathFor(hamishTarget)}"></path>`;
-    svg.removeAttribute('hidden');
-    const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
-    const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
-    $('mileage-chart-message').textContent = missingRunners.length
-      ? `2026 mileage for ${missingRunners.join(' and ')} will appear after ${missingRunners.length === 1
-        ? `${missingRunners[0]}’s Strava account is`
-        : 'their Strava accounts are'} connected and synced.`
-      : 'Miles';
-  }
-
   function mileageAxisScale(maxValue) {
     const rawStep = Math.max(maxValue / 4, 1);
     const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
@@ -457,11 +330,6 @@
 
   function renderMileage2027Chart() {
     const svg = $('mileage-2027-chart');
-    if (!mileageHistory.length) {
-      svg.setAttribute('hidden', '');
-      $('mileage-2027-chart-message').textContent = '2027 Strava mileage will appear after both accounts are connected and synced.';
-      return;
-    }
 
     const width = 900;
     const height = 360;
@@ -476,6 +344,10 @@
     const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
     const endDate = new Date(today);
     endDate.setUTCDate(endDate.getUTCDate() + 28);
+    if (endDate < yearStart) {
+      endDate.setTime(yearStart.getTime());
+      endDate.setUTCDate(endDate.getUTCDate() + 28);
+    }
     const dayCount = Math.floor((endDate - yearStart) / 86400000) + 1;
     const byRunner = { Ben: new Map(), Hamish: new Map() };
 
@@ -546,201 +418,20 @@
 
     const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
     const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
-    $('mileage-2027-chart-message').textContent = missingRunners.length
-      ? `2027 mileage for ${missingRunners.join(' and ')} will appear after their Strava account${missingRunners.length === 1 ? ' is' : 's are'} connected and synced.`
-      : 'Y-axis scales to include both runners and the Hamish × 1.4 reference.';
-  }
-
-  function getWeeklyMileageData() {
-    const firstWeek = new Date(Date.UTC(2025, 11, 29));
-    const weekStarts = Array.from({ length: 53 }, (_, week) => {
-      const date = new Date(firstWeek);
-      date.setUTCDate(date.getUTCDate() + week * 7);
-      return date.toISOString().slice(0, 10);
-    });
-    const weekIndexes = new Map(weekStarts.map((date, week) => [date, week]));
-    const totals = { Ben: Array(53).fill(0), Hamish: Array(53).fill(0) };
-
-    for (const row of mileageHistory) {
-      if ((row.runner !== 'Ben' && row.runner !== 'Hamish')
-        || !Number.isFinite(Number(row.miles))) continue;
-      const date = new Date(`${row.activity_date}T00:00:00Z`);
-      if (!Number.isFinite(date.getTime())) continue;
-      const monday = new Date(date);
-      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-      const week = weekIndexes.get(monday.toISOString().slice(0, 10));
-      if (week !== undefined) totals[row.runner][week] += Math.max(0, Number(row.miles));
-    }
-
-    return { weekStarts, weekIndexes, totals };
-  }
-
-  function weeklyMonthLabels(weekIndexes, left, groupWidth, y) {
-    const labels = [];
-    for (let month = 0; month < 12; month++) {
-      const monthDate = new Date(Date.UTC(2026, month, 1));
-      const monday = new Date(monthDate);
-      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
-      const week = weekIndexes.get(monday.toISOString().slice(0, 10));
-      const center = left + groupWidth * (week + 0.5);
-      const label = monthDate.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
-      labels.push(`<text class="chart-axis-label" x="${center.toFixed(2)}" y="${y}" text-anchor="middle">${label}</text>`);
-    }
-    return labels;
-  }
-
-  function renderWeeklyMileageChart() {
-    const svg = $('weekly-mileage-chart');
-    if (!mileageHistory.length) {
-      svg.setAttribute('hidden', '');
-      $('weekly-chart-message').textContent = '2026 weekly Strava mileage will appear after both accounts are connected and synced.';
-      return;
-    }
-
-    const width = 900;
-    const height = 360;
-    const left = 64;
-    const right = 22;
-    const top = 18;
-    const bottom = 54;
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-    const { weekStarts, weekIndexes, totals } = getWeeklyMileageData();
-
-    const maxMiles = Math.max(...totals.Ben, ...totals.Hamish, 0);
-    const rawStep = Math.max(maxMiles / 4, 1);
-    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-    const normalized = rawStep / magnitude;
-    const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
-    const maxY = step * 4;
-    const y = (value) => top + plotHeight * (1 - value / maxY);
-    const groupWidth = plotWidth / weekStarts.length;
-    const barWidth = Math.min(5, (groupWidth - 2) / 2);
-    const barGap = 2;
-    const grid = [];
-
-    for (let tick = 0; tick <= 4; tick++) {
-      const value = tick * step;
-      const yPos = y(value);
-      grid.push(`<line class="chart-grid-line" x1="${left}" y1="${yPos}" x2="${width - right}" y2="${yPos}"></line>`);
-      grid.push(`<text class="chart-axis-label" x="${left - 10}" y="${yPos + 4}" text-anchor="end">${value.toLocaleString('en-GB')}</text>`);
-    }
-
-    const bars = [];
-    const labels = [];
-    for (let week = 0; week < weekStarts.length; week++) {
-      const center = left + groupWidth * (week + 0.5);
-      const pairWidth = barWidth * 2 + barGap;
-      const xBen = center - pairWidth / 2;
-      const xHamish = xBen + barWidth + barGap;
-      for (const [value, xPos, className, color] of [
-        [totals.Ben[week], xBen, 'mileage-weekly-bar-ben', '#cf7c46'],
-        [totals.Hamish[week], xHamish, 'mileage-weekly-bar-hamish', '#527d65'],
-      ]) {
-        const barY = y(value);
-        bars.push(`<rect class="mileage-weekly-bar ${className}" fill="${color}" x="${xPos.toFixed(2)}" y="${barY.toFixed(2)}" width="${barWidth.toFixed(2)}" height="${(top + plotHeight - barY).toFixed(2)}"></rect>`);
-      }
-    }
-
-    labels.push(...weeklyMonthLabels(weekIndexes, left, groupWidth, height - 25));
-
-    svg.innerHTML = `<title id="weekly-mileage-chart-title">Ben and Hamish’s weekly running mileage in 2026</title>
-      <desc id="weekly-mileage-chart-description">Grouped bars show each runner’s total miles for Monday-to-Sunday weeks, with month labels along the horizontal axis.</desc>
-      <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Miles per week</text>
-      ${grid.join('')}
-      ${bars.join('')}
-      ${labels.join('')}
-      <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Month in 2026</text>`;
-    svg.removeAttribute('hidden');
-
-    const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
-    const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
-    $('weekly-chart-message').textContent = missingRunners.length
-      ? `Weekly 2026 mileage for ${missingRunners.join(' and ')} will appear after their Strava account${missingRunners.length === 1 ? ' is' : 's are'} connected and synced.`
-      : 'Weekly miles';
-  }
-
-  function renderWeeklyDifferenceChart() {
-    const svg = $('weekly-difference-chart');
-    if (!mileageHistory.length) {
-      svg.setAttribute('hidden', '');
-      $('weekly-difference-chart-message').textContent = '2026 weekly mileage differences will appear after both accounts are connected and synced.';
-      return;
-    }
-
-    const width = 900;
-    const height = 360;
-    const left = 64;
-    const right = 22;
-    const top = 18;
-    const bottom = 54;
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-    const { weekStarts, weekIndexes, totals } = getWeeklyMileageData();
-    const differences = totals.Hamish.map((miles, week) => miles - totals.Ben[week]);
-    const maxDifference = Math.max(...differences.map(Math.abs), 0);
-    const rawStep = Math.max(maxDifference / 4, 1);
-    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-    const normalized = rawStep / magnitude;
-    const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
-    const maxY = step * 4;
-    const y = (value) => top + plotHeight * (maxY - value) / (maxY * 2);
-    const baseline = y(0);
-    const groupWidth = plotWidth / weekStarts.length;
-    const barWidth = Math.min(7, groupWidth * 0.6);
-    const grid = [];
-
-    for (let tick = -4; tick <= 4; tick++) {
-      const value = tick * step;
-      const yPos = y(value);
-      const lineClass = value === 0 ? 'chart-zero-line' : 'chart-grid-line';
-      const label = value > 0 ? `+${value.toLocaleString('en-GB')}` : value.toLocaleString('en-GB');
-      grid.push(`<line class="${lineClass}" x1="${left}" y1="${yPos}" x2="${width - right}" y2="${yPos}"></line>`);
-      grid.push(`<text class="chart-axis-label" x="${left - 10}" y="${yPos + 4}" text-anchor="end">${label}</text>`);
-    }
-
-    const bars = differences.map((value, week) => {
-      const end = y(value);
-      const barY = Math.min(baseline, end);
-      const barHeight = Math.abs(baseline - end);
-      const color = value >= 0 ? '#527d65' : '#cf7c46';
-      const x = left + groupWidth * (week + 0.5) - barWidth / 2;
-      return `<rect class="mileage-weekly-difference-bar" fill="${color}" x="${x.toFixed(2)}" y="${barY.toFixed(2)}" width="${barWidth.toFixed(2)}" height="${barHeight.toFixed(2)}"></rect>`;
-    });
-    const labels = weeklyMonthLabels(weekIndexes, left, groupWidth, height - 25);
-
-    svg.innerHTML = `<title id="weekly-difference-chart-title">Weekly mileage difference between Hamish and Ben in 2026</title>
-      <desc id="weekly-difference-chart-description">A diverging bar chart of Hamish’s weekly miles minus Ben’s. Positive values mean Hamish ran more; negative values mean Ben ran more.</desc>
-      <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Hamish minus Ben (miles)</text>
-      ${grid.join('')}
-      ${bars.join('')}
-      ${labels.join('')}
-      <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Month in 2026</text>`;
-    svg.removeAttribute('hidden');
-
-    const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
-    const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
-    $('weekly-difference-chart-message').textContent = missingRunners.length
-      ? `Weekly mileage difference is unavailable until ${missingRunners.join(' and ')} ${missingRunners.length === 1 ? 'has' : 'have'} Strava history.`
-      : 'Positive = Hamish ran more; negative = Ben ran more.';
+    $('mileage-2027-chart-message').textContent = !mileageHistory.length
+      ? 'No 2027 mileage recorded yet. The chart will update after the first weekly Strava sync.'
+      : missingRunners.length
+        ? `2027 mileage for ${missingRunners.join(' and ')} will appear after their first runs are synced.`
+        : 'Y-axis scales to include both runners and the Hamish × 1.4 reference.';
   }
 
   async function loadMileageChart() {
     try {
-      mileageHistory = await api('chicago_training_daily?select=runner,activity_date,miles&order=activity_date,runner');
-      renderMileageChart();
+      mileageHistory = await api('chicago_training_daily?select=runner,activity_date,miles&activity_date=gte.2027-01-01&activity_date=lt.2028-01-01&order=activity_date,runner');
       renderMileage2027Chart();
-      renderWeeklyMileageChart();
-      renderWeeklyDifferenceChart();
     } catch (e) {
-      $('mileage-chart').setAttribute('hidden', '');
-      $('mileage-chart-message').textContent = 'Could not load 2026 mileage history: ' + e.message;
       $('mileage-2027-chart').setAttribute('hidden', '');
       $('mileage-2027-chart-message').textContent = 'Could not load 2027 mileage history: ' + e.message;
-      $('weekly-mileage-chart').setAttribute('hidden', '');
-      $('weekly-chart-message').textContent = 'Could not load 2026 weekly mileage: ' + e.message;
-      $('weekly-difference-chart').setAttribute('hidden', '');
-      $('weekly-difference-chart-message').textContent = 'Could not load weekly mileage difference: ' + e.message;
     }
   }
 
