@@ -41,18 +41,17 @@
         <div class="mileage-chart-panel">
           <div class="mileage-chart-heading">
             <h3>Cumulative miles in 2026</h3>
-            <p>Cumulative running mileage by date. The y-axis includes both runners and the dotted Hamish &times; 1.4 reference line.</p>
+            <p>Cumulative running mileage by date. The y-axis is capped at 1,000 miles; values above that are clipped.</p>
           </div>
           <div class="mileage-chart-legend" aria-label="Chart legend">
             <span><i class="mileage-legend-ben"></i>Ben</span>
             <span><i class="mileage-legend-hamish"></i>Hamish</span>
-            <span><i class="mileage-legend-hamish-target"></i>Hamish &times; 1.4</span>
           </div>
           <p id="mileage-chart-message" class="muted" role="status">Loading 2026 mileage history…</p>
           <div class="mileage-chart-scroll">
             <svg id="mileage-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="mileage-chart-title mileage-chart-description" hidden>
               <title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
-              <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026. The y-axis scales to include both runners and the dotted Hamish mileage multiplied by 1.4 reference.</desc>
+              <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026. The y-axis is capped at 1,000 miles and values above that are clipped.</desc>
             </svg>
           </div>
         </div>
@@ -117,14 +116,6 @@
     return body;
   }
 
-  function mileageAxisScale(maxValue) {
-    const rawStep = Math.max(maxValue / 4, 1);
-    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-    const normalized = rawStep / magnitude;
-    const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
-    return { step, max: step * 4 };
-  }
-
   function renderMileageChart() {
     const svg = $('mileage-chart');
     if (!mileageHistory.length) {
@@ -158,9 +149,8 @@
         return total;
       });
     }
-    const hamishTarget = series.Hamish.map((value) => value * 1.4);
-    const maxMiles = Math.max(...series.Ben, ...series.Hamish, ...hamishTarget, 0);
-    const { step, max: maxY } = mileageAxisScale(maxMiles);
+    const maxY = 1000;
+    const step = 250;
     const y = (value) => top + plotHeight * (1 - value / maxY);
     const x = (day) => left + plotWidth * day / 364;
     const grid = [];
@@ -182,14 +172,13 @@
       `${day === 0 ? 'M' : 'L'}${x(day).toFixed(2)},${y(value).toFixed(2)}`
     ).join(' ');
     svg.innerHTML = `<title id="mileage-chart-title">Ben and Hamish’s cumulative running mileage in 2026</title>
-      <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026. The y-axis scales to include both runners and the dotted Hamish mileage multiplied by 1.4 reference.</desc>
+      <desc id="mileage-chart-description">Daily cumulative mileage in miles, from January through December 2026. The y-axis is capped at 1,000 miles and values above that are clipped.</desc>
       <defs><clipPath id="mileage-plot-clip"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"></rect></clipPath></defs>
       <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Cumulative miles</text>
       ${grid.join('')}
       <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Date</text>
       <path class="mileage-line mileage-line-ben" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Ben)}"></path>
-      <path class="mileage-line mileage-line-hamish" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Hamish)}"></path>
-      <path class="mileage-line mileage-line-hamish-target" stroke="#527d65" stroke-dasharray="1 6" clip-path="url(#mileage-plot-clip)" d="${pathFor(hamishTarget)}"></path>`;
+      <path class="mileage-line mileage-line-hamish" clip-path="url(#mileage-plot-clip)" d="${pathFor(series.Hamish)}"></path>`;
     svg.removeAttribute('hidden');
     const syncedRunners = new Set(mileageHistory.map((row) => row.runner));
     const missingRunners = ['Ben', 'Hamish'].filter((runner) => !syncedRunners.has(runner));
