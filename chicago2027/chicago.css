@@ -65,7 +65,7 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .hero-note { margin: 28px 0 0; color: #9eb4ae; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
 .hero-photo { align-self: stretch; min-height: 375px; margin: 0; padding: 16px 16px 0 0; }
 .hero-photo::before { content: ''; position: absolute; z-index: -1; top: 0; right: 0; width: 68%; height: 85%; border: 1px solid rgba(211,243,107,.7); }
-.hero-photo img { height: calc(100% - 44px); min-height: 330px; object-fit: cover; object-position: center; filter: saturate(.72); }
+.hero-photo img { height: calc(100% - 44px); min-height: 330px; object-fit: cover; object-position: 35% center; filter: saturate(.72); }
 .hero-photo figcaption { display: flex; justify-content: space-between; gap: 14px; padding-top: 12px; color: #cbd9d5; font-size: .75rem; }
 .hero-photo figcaption span { color: var(--lime); font-weight: 700; letter-spacing: .12em; }
 .hero-stamp { position: absolute; bottom: 35px; left: 49%; display: flex; align-items: center; gap: 7px; color: var(--lime); transform: rotate(-9deg); }
