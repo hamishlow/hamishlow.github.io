@@ -1,8 +1,8 @@
 # Chicago 2027 Strava mileage
 
-The Bookies page plots Ben's and Hamish's cumulative daily running miles for 2026. Each runner must authorize their own Strava account. The integration requests read access only and stores OAuth tokens in private Supabase tables; the public chart exposes daily running distances for 2026.
+The Bookies page plots Ben's and Hamish's cumulative daily running miles for 2026 and 2027, including a Hamish × 1.4 reference line. Each runner must authorize their own Strava account. The integration requests read access only and stores OAuth tokens in private Supabase tables; the public charts expose daily running distances for both years.
 
-The weekly sync also updates each runner's 2027 training total after `CHICAGO_RACE_DATE` is configured. Until then, it refreshes the 2026 chart but leaves the 2027 totals unchanged.
+The weekly sync refreshes the daily charts for both years. It updates each runner's official 2027 training total only after `CHICAGO_RACE_DATE` is configured.
 
 ## One-time setup
 
@@ -19,7 +19,7 @@ The weekly sync also updates each runner's 2027 training total after `CHICAGO_RA
 
    Do not add `https://`, a slash/path, or `.com`. The domain really ends in `.supabase.co`; Strava's callback field takes only the host name. Agree to Strava's API Agreement and click **Create**. Keep the resulting **Client ID** and **Client Secret** for step 3; do not share the secret in chat.
 
-2. Re-run `chicago2027-bets.sql` in the Chicago2027 Supabase project's SQL Editor. The script creates/updates the private token and OAuth state tables, the public daily mileage table, and the service-only functions.
+2. Run or re-run `chicago2027-bets.sql` in the Chicago2027 Supabase project's SQL Editor. The script creates/updates the private token and OAuth state tables, expands the public daily mileage table to accept 2027 records, and updates the service-only functions.
 
 3. Configure the function secrets, then deploy the function:
 
@@ -92,8 +92,8 @@ The weekly sync also updates each runner's 2027 training total after `CHICAGO_RA
 
 5. Add a GitHub Actions repository secret named `CHICAGO_STRAVA_SYNC_SECRET` with the same value configured in Supabase. To test one account before both are connected, run **Chicago Strava mileage sync** manually from the Actions tab and choose that runner (for example, **Hamish**). Once both accounts are authorized, choose **both** to sync both runners. Scheduled weekly runs sync both accounts every Monday at 1:00 a.m. CST (07:00 UTC) and will report an error if either is missing.
 
-6. Before the 2027 mileage competition begins, set the official race date in the Supabase Edge Function secrets as `CHICAGO_RACE_DATE=YYYY-MM-DD`. Until it is set, syncs do not change the 2027 totals. Once set, 2027 totals include runs from 1 January up to but not including race day.
+6. Before the 2027 mileage competition begins, set the official race date in the Supabase Edge Function secrets as `CHICAGO_RACE_DATE=YYYY-MM-DD`. Until it is set, syncs still populate the 2027 daily chart but do not change the official competition totals. Once set, 2027 totals include runs from 1 January up to but not including race day.
 
    Add `CHICAGO_RACE_DATE` with the confirmed date as its value on the same Supabase **Edge Function secrets** page, then click **Save**.
 
-The function sums `Run`, `TrailRun`, and `VirtualRun` distances in miles. The 2026 graph is cumulative by local activity date. It does not publish activity names, routes, or locations. Tokens and refresh tokens remain server-side.
+The function sums `Run`, `TrailRun`, and `VirtualRun` distances in miles. Both yearly graphs are cumulative by local activity date; the 2027 graph's y-axis auto-scales and its x-axis extends four weeks beyond today. The 2027 chart data is refreshed by the weekly sync after the SQL and function updates above are applied. The integration does not publish activity names, routes, or locations. Tokens and refresh tokens remain server-side.

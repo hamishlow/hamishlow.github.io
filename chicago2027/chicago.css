@@ -263,6 +263,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .chart-grid-line { stroke: #dfe5df; stroke-width: 1; }
 .chart-zero-line { stroke: #84958c; stroke-width: 1.5; }
 .chart-month-line { stroke: #edf0eb; stroke-width: 1; }
+.chart-today-line { stroke: #84958c; stroke-width: 1.5; stroke-dasharray: 4 4; }
 .chart-axis-label { fill: #627377; font: 12px var(--sans); }
 .mileage-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .mileage-line-ben { stroke: #cf7c46; }

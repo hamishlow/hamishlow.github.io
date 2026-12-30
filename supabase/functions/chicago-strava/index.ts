@@ -254,6 +254,10 @@ async function syncRunner(connection: StravaConnection, raceDate?: string) {
       if (localDate >= "2026-01-01" && localDate < "2027-01-01") {
         activityMetersByDate.set(localDate, (activityMetersByDate.get(localDate) || 0) + distance);
       }
+      if (localDate >= "2027-01-01" && localDate < "2028-01-01"
+        && (!raceDate || localDate < raceDate)) {
+        activityMetersByDate.set(localDate, (activityMetersByDate.get(localDate) || 0) + distance);
+      }
       if (raceDate && localDate >= "2027-01-01" && localDate < raceDate) {
         trainingMeters += distance;
       }
@@ -263,12 +267,16 @@ async function syncRunner(connection: StravaConnection, raceDate?: string) {
   }
 
   const daily: DailyMiles[] = [];
-  for (let day = 0; day < 365; day++) {
-    const date = new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10);
-    daily.push({
-      activity_date: date,
-      miles: Math.round(((activityMetersByDate.get(date) || 0) / METERS_PER_MILE) * 100) / 100,
-    });
+  for (const year of [2026, 2027]) {
+    const daysInYear = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000;
+    for (let day = 0; day < daysInYear; day++) {
+      const date = new Date(Date.UTC(year, 0, day + 1)).toISOString().slice(0, 10);
+      if (year === 2027 && raceDate && date >= raceDate) break;
+      daily.push({
+        activity_date: date,
+        miles: Math.round(((activityMetersByDate.get(date) || 0) / METERS_PER_MILE) * 100) / 100,
+      });
+    }
   }
   const trainingMiles = Math.round((trainingMeters / METERS_PER_MILE) * 100) / 100;
   await databaseRequest("rpc/chicago_replace_strava_mileage", {

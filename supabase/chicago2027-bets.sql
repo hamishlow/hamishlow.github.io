@@ -1,6 +1,6 @@
 -- =========================================================
 -- Chicago 2027 Stumble Bookies
--- Run once in Supabase > SQL Editor for the Chicago2027 project.
+-- Run in Supabase > SQL Editor for the Chicago2027 project to create or update its schema.
 -- All objects are prefixed chicago_ so they do not touch the
 -- Greenwich Grind tables.
 -- =========================================================
@@ -95,10 +95,16 @@ alter table public.chicago_strava_oauth_state
 
 create table if not exists public.chicago_training_daily (
   runner         text not null check (runner in ('Ben', 'Hamish')),
-  activity_date  date not null check (activity_date >= date '2026-01-01' and activity_date < date '2027-01-01'),
+  activity_date  date not null check (activity_date >= date '2026-01-01' and activity_date < date '2028-01-01'),
   miles          numeric(10, 2) not null check (miles >= 0),
   primary key (runner, activity_date)
 );
+
+alter table public.chicago_training_daily
+  drop constraint if exists chicago_training_daily_activity_date_check;
+alter table public.chicago_training_daily
+  add constraint chicago_training_daily_activity_date_check
+  check (activity_date >= date '2026-01-01' and activity_date < date '2028-01-01');
 
 alter table public.chicago_markets enable row level security;
 alter table public.chicago_players enable row level security;
@@ -363,13 +369,13 @@ begin
   end if;
 
   delete from public.chicago_training_daily
-  where runner = p_runner and activity_date >= date '2026-01-01' and activity_date < date '2027-01-01';
+  where runner = p_runner and activity_date >= date '2026-01-01' and activity_date < date '2028-01-01';
 
   insert into public.chicago_training_daily (runner, activity_date, miles)
   select p_runner, x.activity_date, x.miles
   from jsonb_to_recordset(p_daily) as x(activity_date date, miles numeric)
   where x.activity_date >= date '2026-01-01'
-    and x.activity_date < date '2027-01-01'
+    and x.activity_date < date '2028-01-01'
     and x.miles >= 0;
 
   if p_training_miles is not null then
