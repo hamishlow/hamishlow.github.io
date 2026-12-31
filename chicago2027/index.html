@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ben and Hamish are running the Chicago Marathon in October 2027 for Special Children&rsquo;s Charities.">
   <title>Chicago 2027 | Ben &amp; Hamish for Special Children&rsquo;s Charities</title>
-  <link rel="stylesheet" href="chicago.css?v=training-progress">
+  <link rel="stylesheet" href="chicago.css?v=cause-layout">
 </head>
 <body>
   <header class="site-header">
@@ -44,19 +44,23 @@
     </div>
 
     <section class="section cause-section" id="the-cause">
+      <div class="cause-intro">
+        <h2 class="numbered-title"><span class="section-number">01</span> Every mile,<br><em>for someone.</em></h2>
+        <p class="lead">We’re running for <strong>Special Children&rsquo;s Charities</strong>, giving people the chance to play, perform and enjoy themselves.</p>
+      </div>
       <div class="cause-grid">
-        <div>
-          <h2 class="numbered-title"><span class="section-number">01</span> Every mile,<br><em>for someone.</em></h2>
-          <p class="lead">We’re running for <strong>Special Children&rsquo;s Charities</strong>, giving people the chance to play, perform and enjoy themselves.</p>
+        <div class="cause-story">
+          <p>When Hamish was a student at Oxford University in the 1990s, he ran a charity called KEEN (Kids Enjoy Exercise Now), which organised sport and drama for children and young adults with disabilities: &quot;What I remember most is the sheer amount of fun: giving people the chance to play, perform and enjoy themselves in ways they might otherwise have missed out on.&quot;</p>
         </div>
-        <div class="cause-detail">
-          <p>When Hamish was a student at Oxford University in the 1990s, he ran a charity called KEEN (Kids Enjoy Exercise Now), which organised sport and drama for children and young adults with disabilities: &quot;What I remember most is the sheer amount of fun: giving people the chance to play, perform and enjoy themselves in ways they might otherwise have missed out on.&quot; Special Children&rsquo;s Charities, and its support for Special Olympics Chicago, does exactly that.</p>
-          <p>Every child deserves the chance to thrive, but they need our help. Your generous donation will directly fund vital programs and equipment, empowering these amazing kids to reach their full potential. We are proud to do what we can to help the group.</p>
-          <p>As well as running for the cause, Hamish does research into the economics of disability insurance - focusing on what works and what does not. <a class="inline-link" href="https://www.youtube.com/watch?v=TMillxeXk7Q" target="_blank" rel="noopener noreferrer">Here is a talk that he gave on this research.</a></p>
-          <div class="cause-links" aria-label="Learn more about the charity">
-            <a class="inline-link" href="https://specialchildrenscharities.org/" target="_blank" rel="noopener noreferrer">Special Children&rsquo;s Charities <span aria-hidden="true">&rarr;</span></a>
-            <a class="inline-link" href="https://www.chicagoparkdistrict.com/special-olympics" target="_blank" rel="noopener noreferrer">Special Olympics Chicago <span aria-hidden="true">&rarr;</span></a>
-          </div>
+        <div class="cause-impact">
+          <p>Special Children&rsquo;s Charities, and its support for Special Olympics Chicago, does exactly that. Every child deserves the chance to thrive, but they need our help. Your generous donation will directly fund vital programs and equipment, empowering these amazing kids to reach their full potential. We are proud to do what we can to help the group.</p>
+        </div>
+      </div>
+      <div class="cause-connection">
+        <p class="cause-research-copy"><strong>Hamish&rsquo;s research:</strong> As well as running for the cause, Hamish does research into the economics of disability insurance - focusing on what works and what does not. <a class="inline-link" href="https://www.youtube.com/watch?v=TMillxeXk7Q" target="_blank" rel="noopener noreferrer">Here is a talk that he gave on this research.</a></p>
+        <div class="cause-links" aria-label="Learn more about the charity">
+          <a class="inline-link" href="https://specialchildrenscharities.org/" target="_blank" rel="noopener noreferrer">Special Children&rsquo;s Charities <span aria-hidden="true">&rarr;</span></a>
+          <a class="inline-link" href="https://www.chicagoparkdistrict.com/special-olympics" target="_blank" rel="noopener noreferrer">Special Olympics Chicago <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
       <div class="cause-gallery" aria-labelledby="cause-gallery-title">
@@ -107,37 +111,35 @@
         </figure>
       </div>
       <p class="story-closing">Now we’re taking on 26.2 miles through Chicago, with a much bigger reason to keep going.</p>
-    </section>
 
-    <section class="training-progress" aria-labelledby="training-progress-title">
-      <div class="training-countdown">
-        <p class="eyebrow">THE ROAD TO CHICAGO</p>
-        <h2 id="training-progress-title">Race day<br><em><time datetime="2027-10-10">October 10, 2027</time>.</em></h2>
-        <p class="training-countdown-intro">The countdown is on.</p>
-        <div class="countdown-grid" role="timer" aria-label="Countdown to Chicago Marathon race day" aria-live="off">
-          <div class="countdown-unit"><strong id="countdown-days">---</strong><span>Days</span></div>
-          <div class="countdown-unit"><strong id="countdown-hours">--</strong><span>Hours</span></div>
-          <div class="countdown-unit"><strong id="countdown-minutes">--</strong><span>Minutes</span></div>
-          <div class="countdown-unit"><strong id="countdown-seconds">--</strong><span>Seconds</span></div>
+      <div class="training-progress" role="group" aria-labelledby="training-progress-title">
+        <div class="training-countdown">
+          <h2 id="training-progress-title">The Countdown is on</h2>
+          <p class="training-countdown-intro">Chicago Marathon · <time datetime="2027-10-10">October 10, 2027</time></p>
+          <div class="countdown-grid" role="timer" aria-label="Countdown to Chicago Marathon race day" aria-live="off">
+            <div class="countdown-unit"><strong id="countdown-days">---</strong><span>Days</span></div>
+            <div class="countdown-unit"><strong id="countdown-hours">--</strong><span>Hours</span></div>
+            <div class="countdown-unit"><strong id="countdown-minutes">--</strong><span>Minutes</span></div>
+            <div class="countdown-unit"><strong id="countdown-seconds">--</strong><span>Seconds</span></div>
+          </div>
+          <p id="countdown-status" class="countdown-status" aria-live="polite">Counting down to race day in Chicago.</p>
         </div>
-        <p id="countdown-status" class="countdown-status" aria-live="polite">Counting down to race day in Chicago.</p>
-      </div>
-      <div class="training-mileage" aria-labelledby="training-mileage-title">
-        <p class="eyebrow">OUR TRAINING SO FAR</p>
-        <h3 id="training-mileage-title">Miles run in <span id="training-mileage-year">2026</span></h3>
-        <div class="training-mileage-grid">
-          <article class="training-mileage-card">
-            <span>Ben</span>
-            <strong id="ben-mileage">Loading&hellip;</strong>
-            <small>miles</small>
-          </article>
-          <article class="training-mileage-card">
-            <span>Hamish</span>
-            <strong id="hamish-mileage">Loading&hellip;</strong>
-            <small>miles</small>
-          </article>
+        <div class="training-mileage" aria-labelledby="training-mileage-title">
+          <h3 id="training-mileage-title">Training Miles in 2027</h3>
+          <div class="training-mileage-grid">
+            <article class="training-mileage-card">
+              <span>Ben</span>
+              <strong id="ben-mileage">Loading&hellip;</strong>
+              <small>miles</small>
+            </article>
+            <article class="training-mileage-card">
+              <span>Hamish</span>
+              <strong id="hamish-mileage">Loading&hellip;</strong>
+              <small>miles</small>
+            </article>
+          </div>
+          <p id="training-mileage-status" class="training-mileage-status" role="status" aria-live="polite">Loading Strava mileage&hellip;</p>
         </div>
-        <p id="training-mileage-status" class="training-mileage-status" role="status" aria-live="polite">Loading Strava mileage&hellip;</p>
       </div>
     </section>
 
@@ -203,11 +205,7 @@
     }
 
     async function loadTrainingMileage() {
-      const year = Number(new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Chicago',
-        year: 'numeric',
-      }).format(new Date()));
-      document.getElementById('training-mileage-year').textContent = year;
+      const year = 2027;
 
       try {
         const url = `${SUPABASE_URL}/rest/v1/chicago_training_daily?select=runner,miles&activity_date=gte.${year}-01-01&activity_date=lt.${year + 1}-01-01`;
@@ -230,7 +228,8 @@
           document.getElementById(`${runner.toLowerCase()}-mileage`).textContent =
             totals[runner].toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
         }
-        document.getElementById('training-mileage-status').textContent = rows.length
+        const hasMileage = Object.values(totals).some((miles) => miles > 0);
+        document.getElementById('training-mileage-status').textContent = hasMileage
           ? `Strava mileage for ${year}; synced weekly.`
           : `No ${year} miles logged yet. Totals update with the weekly Strava sync.`;
       } catch (error) {
