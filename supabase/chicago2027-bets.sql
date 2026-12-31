@@ -447,6 +447,10 @@ values
    'Will Ben run at least 40% more training miles than Hamish?',
    'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
    'Yes', 'No', null, false, 3),
+  ('ben-training-may-1',
+   'Will Ben have done more training than Hamish by May 1st?',
+   'Compare each runner’s recorded running miles from 1 January through 1 May 2027, inclusive. Yes if Ben’s total is greater; a tie or fewer miles resolves No. Betting closes at midnight CDT after 1 May. Settle once both runners’ weekly Strava sync includes 1 May.',
+   'Yes', 'No', '2027-05-02 00:00:00-05', true, 4),
   ('ben-finish',
    'Will Ben finish the Chicago Marathon?',
    'Yes if Ben is recorded as an official finisher; a non-start or DNF resolves No.',
@@ -465,14 +469,14 @@ where id = 'training-miles';
 
 update public.chicago_markets
 set title = 'Will Hamish beat Ben’s 4:11 marathon PB in his first marathon?',
-    sort = 4
+    sort = 5
 where id = 'hamish-pb';
 
 update public.chicago_markets
 set sort = case id
   when 'ben-finish' then 1
   when 'hamish-finish' then 2
-  when 'ben-margin' then 5
+  when 'ben-margin' then 6
   else sort
 end
 where id in ('ben-finish', 'hamish-finish', 'ben-margin');
@@ -495,6 +499,7 @@ on conflict (runner) do nothing;
 -- update public.chicago_markets
 -- set closes_at = '<confirmed Chicago start timestamp>'::timestamptz, is_open = true
 -- where id in ('hamish-pb', 'ben-margin', 'training-miles', 'ben-finish', 'hamish-finish');
+-- The May 1 training market opens independently and closes at midnight CDT after May 1.
 --
 -- Replace the placeholder with the confirmed Chicago Marathon start time
 -- before opening; the SQL line above is an instruction, not runnable as-is.
