@@ -181,6 +181,23 @@
         <a class="button button-light" href="index.html#donate">See donation info <span aria-hidden="true">&rarr;</span></a>
         <p class="bookie-contact">Having issues with the Bookies? Contact Hamish at <a href="mailto:hamishlow1314@gmail.com">hamishlow1314@gmail.com</a>.</p>
       </section>
+
+      <section class="section updates-signup-section" aria-labelledby="updates-title">
+        <div class="updates-signup-panel">
+          <div class="updates-signup-copy">
+            <p class="eyebrow">STAY IN THE LOOP</p>
+            <h2 id="updates-title">Get Chicago 2027 updates.</h2>
+            <p>If you&rsquo;ve already signed up for updates, there&rsquo;s no need to sign up again.</p>
+          </div>
+          <form id="updates-signup-form" class="updates-signup-form">
+            <label for="updates-email">Email address</label>
+            <input id="updates-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            <p class="updates-consent">Your email will only be used to send updates from this site. It won&rsquo;t be used for any other purpose.</p>
+            <button class="button button-light updates-submit-button" type="submit">Sign me up for updates</button>
+            <p id="updates-message" class="updates-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -538,6 +555,43 @@
     }
   }
 
+  async function subscribeForUpdates(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const email = $('updates-email').value.trim().toLowerCase();
+    const button = form.querySelector('button[type="submit"]');
+    const message = $('updates-message');
+    button.disabled = true;
+    message.textContent = 'Submitting…';
+
+    try {
+      const response = await fetch(SUPABASE_URL + '/rest/v1/chicago_update_subscribers', {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({ email }),
+      });
+      const body = await response.json().catch(() => null);
+      if (response.status === 409) {
+        message.textContent = 'That email address is already subscribed.';
+        return;
+      }
+      if (!response.ok) {
+        throw new Error((body && body.message) || `Sign-up failed (${response.status}).`);
+      }
+
+      form.reset();
+      message.textContent = 'Thanks for signing up. You’ll receive updates from this site.';
+    } catch (error) {
+      message.textContent = `Could not submit your email: ${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   async function registerPlayer() {
     const name = $('bettor-name').value.trim();
     const pin = $('bettor-pin').value.trim();
@@ -609,6 +663,7 @@
     }
   }
 
+  $('updates-signup-form').addEventListener('submit', subscribeForUpdates);
   $('register-player').addEventListener('click', registerPlayer);
   $('check-balance').addEventListener('click', () => checkBalance());
   $('report-donation').addEventListener('click', reportDonation);
