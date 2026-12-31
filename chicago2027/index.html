@@ -149,7 +149,7 @@
       <div class="training-progress" role="group" aria-labelledby="training-progress-title">
         <div class="training-countdown">
           <h2 id="training-progress-title">The Countdown is on</h2>
-          <p class="training-countdown-intro">Chicago Marathon · <time datetime="2027-10-10">October 10, 2027</time></p>
+          <p class="training-countdown-intro">Chicago Marathon · <time datetime="2027-10-10T07:30:00-05:00">October 10, 2027 · 7:30 a.m. Chicago time</time></p>
           <div class="countdown-grid" role="timer" aria-label="Countdown to Chicago Marathon race day" aria-live="off">
             <div class="countdown-unit"><strong id="countdown-days">---</strong><span>Days</span></div>
             <div class="countdown-unit"><strong id="countdown-hours">--</strong><span>Hours</span></div>
@@ -220,7 +220,7 @@
   <script>
     const SUPABASE_URL = 'https://wxadpuqutnzxtlvimfve.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_diGPRXQrHrE8SdbfL8dFgg_0rQrSTem';
-    const raceDay = new Date('2027-10-10T00:00:00-05:00').getTime();
+    const raceDay = new Date('2027-10-10T07:30:00-05:00').getTime();
 
     function updateCountdown() {
       const remainingSeconds = Math.max(0, Math.floor((raceDay - Date.now()) / 1000));
