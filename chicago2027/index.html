@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ben and Hamish are running the Chicago Marathon in October 2027 for Special Children&rsquo;s Charities.">
   <title>Chicago 2027 | Ben &amp; Hamish for Special Children&rsquo;s Charities</title>
-  <link rel="stylesheet" href="chicago.css?v=cause-gallery">
+  <link rel="stylesheet" href="chicago.css?v=training-progress">
 </head>
 <body>
   <header class="site-header">
@@ -109,6 +109,38 @@
       <p class="story-closing">Now we’re taking on 26.2 miles through Chicago, with a much bigger reason to keep going.</p>
     </section>
 
+    <section class="training-progress" aria-labelledby="training-progress-title">
+      <div class="training-countdown">
+        <p class="eyebrow">THE ROAD TO CHICAGO</p>
+        <h2 id="training-progress-title">Race day<br><em><time datetime="2027-10-10">October 10, 2027</time>.</em></h2>
+        <p class="training-countdown-intro">The countdown is on.</p>
+        <div class="countdown-grid" role="timer" aria-label="Countdown to Chicago Marathon race day" aria-live="off">
+          <div class="countdown-unit"><strong id="countdown-days">---</strong><span>Days</span></div>
+          <div class="countdown-unit"><strong id="countdown-hours">--</strong><span>Hours</span></div>
+          <div class="countdown-unit"><strong id="countdown-minutes">--</strong><span>Minutes</span></div>
+          <div class="countdown-unit"><strong id="countdown-seconds">--</strong><span>Seconds</span></div>
+        </div>
+        <p id="countdown-status" class="countdown-status" aria-live="polite">Counting down to race day in Chicago.</p>
+      </div>
+      <div class="training-mileage" aria-labelledby="training-mileage-title">
+        <p class="eyebrow">OUR TRAINING SO FAR</p>
+        <h3 id="training-mileage-title">Miles run in <span id="training-mileage-year">2026</span></h3>
+        <div class="training-mileage-grid">
+          <article class="training-mileage-card">
+            <span>Ben</span>
+            <strong id="ben-mileage">Loading&hellip;</strong>
+            <small>miles</small>
+          </article>
+          <article class="training-mileage-card">
+            <span>Hamish</span>
+            <strong id="hamish-mileage">Loading&hellip;</strong>
+            <small>miles</small>
+          </article>
+        </div>
+        <p id="training-mileage-status" class="training-mileage-status" role="status" aria-live="polite">Loading Strava mileage&hellip;</p>
+      </div>
+    </section>
+
     <section class="section donate-section" id="donate">
       <div class="donate-heading">
         <div>
@@ -146,5 +178,70 @@
     <p>Ben &amp; Hamish, running for Special Children&rsquo;s Charities.</p>
     <a href="#top">Back to top ↑</a>
   </footer>
+  <script>
+    const SUPABASE_URL = 'https://wxadpuqutnzxtlvimfve.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_diGPRXQrHrE8SdbfL8dFgg_0rQrSTem';
+    const raceDay = new Date('2027-10-10T00:00:00-05:00').getTime();
+
+    function updateCountdown() {
+      const remainingSeconds = Math.max(0, Math.floor((raceDay - Date.now()) / 1000));
+      const countdown = {
+        days: Math.floor(remainingSeconds / 86400),
+        hours: Math.floor((remainingSeconds % 86400) / 3600),
+        minutes: Math.floor((remainingSeconds % 3600) / 60),
+        seconds: remainingSeconds % 60,
+      };
+
+      for (const [unit, value] of Object.entries(countdown)) {
+        document.getElementById(`countdown-${unit}`).textContent =
+          unit === 'days' ? String(value) : String(value).padStart(2, '0');
+      }
+
+      if (Date.now() >= raceDay) {
+        document.getElementById('countdown-status').textContent = 'Race day is here. Let’s go!';
+      }
+    }
+
+    async function loadTrainingMileage() {
+      const year = Number(new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        year: 'numeric',
+      }).format(new Date()));
+      document.getElementById('training-mileage-year').textContent = year;
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/chicago_training_daily?select=runner,miles&activity_date=gte.${year}-01-01&activity_date=lt.${year + 1}-01-01`;
+        const response = await fetch(url, {
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+        });
+        const rows = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error((rows && rows.message) || `Mileage request failed (${response.status}).`);
+        }
+
+        const totals = { Ben: 0, Hamish: 0 };
+        for (const row of rows) {
+          if (Object.prototype.hasOwnProperty.call(totals, row.runner)) {
+            totals[row.runner] += Number(row.miles);
+          }
+        }
+
+        for (const runner of ['Ben', 'Hamish']) {
+          document.getElementById(`${runner.toLowerCase()}-mileage`).textContent =
+            totals[runner].toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+        document.getElementById('training-mileage-status').textContent = rows.length
+          ? `Strava mileage for ${year}; synced weekly.`
+          : `No ${year} miles logged yet. Totals update with the weekly Strava sync.`;
+      } catch (error) {
+        document.getElementById('training-mileage-status').textContent =
+          `Could not load training mileage: ${error.message}`;
+      }
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+    loadTrainingMileage();
+  </script>
 </body>
 </html>
