@@ -75,6 +75,10 @@ h1, h2, h3, p, figure { margin-top: 0; }
 
 .ticker { display: flex; justify-content: space-around; align-items: center; gap: 20px; overflow: hidden; padding: 15px 20px; color: var(--deep); background: var(--lime); font-size: .68rem; font-weight: 700; letter-spacing: .13em; white-space: nowrap; }
 .ticker span:nth-child(even) { font-size: 1rem; }
+.bookies-teaser { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px max(5vw, calc((100vw - 1200px) / 2)); border-bottom: 1px solid var(--line); background: #edf1e8; }
+.bookies-teaser p { max-width: 760px; margin: 0; color: #506266; font-size: .84rem; }
+.bookies-teaser strong { margin-right: 7px; color: var(--ink); }
+.bookies-teaser .inline-link { flex: 0 0 auto; }
 .section { max-width: 1120px; margin: auto; padding: 100px 36px; }
 .cause-section { padding-top: 76px; padding-bottom: 76px; }
 .section-label { margin-bottom: 34px; color: #698078; font-size: .68rem; font-weight: 700; letter-spacing: .15em; }
@@ -161,6 +165,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .stumble-callout-copy > p { max-width: 690px; margin: 0; color: #e1e9df; font-size: .88rem; }
 .stumble-terms-note { display: block; margin-top: 8px; color: #b3c9c0; font-size: .72rem; }
 .stumble-callout .button { flex: 0 0 auto; }
+.mobile-donate-button { display: none; }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px max(5vw, calc((100vw - 1200px) / 2)); border-top: 1px solid var(--line); }
 .site-footer p, .site-footer > a:last-child { margin: 0; color: #73817e; font-size: .74rem; }
@@ -176,6 +181,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .status-pill { display: inline-block; padding: 7px 11px; border: 1px solid #849b89; border-radius: 2px; color: #e0edcc; font-size: .62rem; font-weight: 700; letter-spacing: .12em; }
 .bets-container { max-width: 1120px; margin: auto; padding: 0 36px 80px; }
 .bets-container .section { padding: 76px 0; }
+.bookies-points-note { margin: 18px 0 0; padding: 12px 15px; border-left: 3px solid #8da78f; color: #506266; background: #edf1e8; font-size: .8rem; }
 .updates-signup-section { padding-top: 30px !important; padding-bottom: 0 !important; }
 .updates-signup-panel { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 30px; padding: 24px; border: 1px solid var(--line); background: #edf1e8; }
 .updates-signup-copy .eyebrow { margin-bottom: 8px; color: #638473; }
@@ -354,6 +360,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
   .hero-stamp { display: none; }
   .ticker { justify-content: flex-start; }
   .ticker span:nth-child(n+4) { display: none; }
+  .bookies-teaser { align-items: flex-start; flex-direction: column; gap: 8px; padding: 15px 24px; }
   .section { padding: 70px 24px; }
   .cause-intro { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
   .cause-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -376,6 +383,8 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
   .stumble-callout .button { margin-left: 0; }
   .site-footer { flex-wrap: wrap; padding: 20px 24px; }
   .site-footer p { order: 3; flex-basis: 100%; }
+  .campaign-page { padding-bottom: 76px; }
+  .mobile-donate-button { position: fixed; z-index: 20; right: 24px; bottom: 12px; left: 24px; display: inline-flex; box-shadow: 0 4px 16px rgba(0,0,0,.24); }
   .bets-hero { padding: 30px 26px 55px; }
   .back-link { margin-bottom: 35px; }
   .bets-container { padding: 0 24px 55px; }
