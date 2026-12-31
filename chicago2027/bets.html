@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Chicago 2027 Stumble Bookies: six friendly marathon predictions for supporters.">
   <title>Stumble Bookies | Chicago 2027</title>
-  <link rel="stylesheet" href="chicago.css?v=bookies-contact">
+  <link rel="stylesheet" href="chicago.css?v=bookies-preview">
 </head>
 <body class="bets-page">
   <header class="site-header">
@@ -28,29 +28,23 @@
     </section>
 
     <div class="bets-container">
+      <section class="section market-preview-section" aria-labelledby="market-preview-title">
+        <div class="section-label">BET PREVIEW</div>
+        <div class="book-heading">
+          <div>
+            <h2 id="market-preview-title">What will you predict?</h2>
+            <p>Take a look at the questions before you explore the odds and place your bets.</p>
+          </div>
+          <a class="button button-outline" href="#book-title">See the bets <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div id="market-preview" class="market-list" aria-live="polite">
+          <p class="muted">Loading betting previews&hellip;</p>
+        </div>
+      </section>
+
       <div id="connection-message" class="preview-notice" role="status">
         Loading the Chicago Bookies…
       </div>
-
-      <section class="section updates-signup-section" aria-labelledby="updates-title">
-        <div class="updates-signup-panel">
-          <div class="updates-signup-copy">
-            <p class="eyebrow">STAY IN THE LOOP</p>
-            <h2 id="updates-title">Get Bookies updates.</h2>
-            <p>Leave your email to hear how the training and predictions are going.</p>
-          </div>
-          <form id="updates-signup-form" class="updates-signup-form">
-            <label for="updates-email">Email address</label>
-            <input id="updates-email" name="email" type="email" maxlength="254" autocomplete="email" required>
-            <label class="updates-consent" for="updates-consent">
-              <input id="updates-consent" name="updates-consent" type="checkbox" required>
-              <span>Your email will only be used to send updates from this site. It won&rsquo;t be used for any other purpose.</span>
-            </label>
-            <button class="button button-light updates-submit-button" type="submit">Sign me up for updates</button>
-            <p id="updates-message" class="updates-message" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
 
       <section class="section rules-section">
         <div class="section-label"><span>01</span> HOW IT WORKS</div>
@@ -116,7 +110,6 @@
             <h2 id="book-title">Six questions.<br><em>Where do you stand?</em></h2>
             <p>Odds move as the pools change. The May 1 mileage market closes after 1 May; the other five markets close at 1:00 a.m. Chicago time on 10 October 2027.</p>
           </div>
-          <span class="status-pill">YES / NO</span>
         </div>
         <div class="results-wrap">
           <table class="results odds-table">
@@ -167,6 +160,23 @@
         </a>
         <div id="markets" class="market-grid"></div>
         <p id="bet-message" class="bet-message" role="status"></p>
+      </section>
+
+      <section class="section updates-signup-section" aria-labelledby="updates-title">
+        <div class="updates-signup-panel">
+          <div class="updates-signup-copy">
+            <p class="eyebrow">STAY IN THE LOOP</p>
+            <h2 id="updates-title">Get Bookies updates.</h2>
+            <p>Leave your email to hear how the training and predictions are going.</p>
+          </div>
+          <form id="updates-signup-form" class="updates-signup-form">
+            <label for="updates-email">Email address</label>
+            <input id="updates-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            <p class="updates-consent">Your email will only be used to send updates from this site. It won&rsquo;t be used for any other purpose.</p>
+            <button class="button button-light updates-submit-button" type="submit">Sign me up for updates</button>
+            <p id="updates-message" class="updates-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
 
       <section class="section leaderboard-section">
@@ -267,6 +277,20 @@
       return `<tr><td class="odds-bet">${esc(m.title)}</td>${cell('a')}${cell('b')}
         <td><strong>${fmt(s.total)}</strong></td><td class="odds-status${isOpen(m) ? ' odds-open' : ''}">${esc(marketStatus(m))}</td></tr>`;
     }).join('');
+  }
+
+  function renderMarketPreview() {
+    if (!markets.length) {
+      $('market-preview').innerHTML = '<p class="muted">No betting markets are available right now.</p>';
+      return;
+    }
+    $('market-preview').innerHTML = markets.map((m, index) =>
+      `<a class="market-preview" href="#markets">
+        <span class="market-index">${String(index + 1).padStart(2, '0')}</span>
+        <div><h3>${esc(m.title)}</h3><p>${esc(m.option_a)} · ${esc(m.option_b)}</p></div>
+        <span class="market-state">${esc(marketStatus(m))}</span>
+      </a>`
+    ).join('');
   }
 
   function renderMarkets() {
@@ -473,6 +497,7 @@
   }
 
   function renderAll() {
+    renderMarketPreview();
     renderSummary();
     renderMarkets();
     renderLeaderboard();
@@ -528,6 +553,7 @@
         + ' Make sure the Chicago SQL setup has been run in Supabase.';
       $('connection-message').classList.remove('notice-open');
       $('bet-message').textContent = e.message;
+      $('market-preview').innerHTML = '<p class="muted">Betting previews are unavailable until the Supabase setup is complete.</p>';
       $('odds-summary').innerHTML = '<tr><td colspan="5" class="muted">Markets unavailable until the Supabase setup is complete.</td></tr>';
       $('markets').innerHTML = '<p class="muted">Markets unavailable until the Supabase setup is complete.</p>';
       $('mileage-totals').innerHTML = '<p class="muted">Mileage totals unavailable until the Supabase setup is complete.</p>';
