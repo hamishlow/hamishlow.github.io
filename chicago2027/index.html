@@ -77,6 +77,23 @@
       <a class="button button-light" href="bets.html">Explore the Stumble Bookies <span aria-hidden="true">&rarr;</span></a>
     </div>
 
+    <section class="section updates-signup-section" aria-labelledby="updates-title">
+      <div class="updates-signup-panel">
+        <div class="updates-signup-copy">
+          <p class="eyebrow">STAY IN THE LOOP</p>
+          <h2 id="updates-title">Get Chicago 2027 updates.</h2>
+          <p>Leave your email to hear how the training and predictions are going.</p>
+        </div>
+        <form id="updates-signup-form" class="updates-signup-form">
+          <label for="updates-email">Email address</label>
+          <input id="updates-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+          <p class="updates-consent">Your email will only be used to send updates from this site. It won&rsquo;t be used for any other purpose.</p>
+          <button class="button button-light updates-submit-button" type="submit">Sign me up for updates</button>
+          <p id="updates-message" class="updates-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="section cause-section" id="the-cause">
       <div class="cause-intro">
         <h2 class="numbered-title"><span class="section-number">01</span> Every mile,<br><em>for someone.</em></h2>
@@ -275,6 +292,44 @@
       }
     }
 
+    async function subscribeForUpdates(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const email = document.getElementById('updates-email').value.trim().toLowerCase();
+      const button = form.querySelector('button[type="submit"]');
+      const message = document.getElementById('updates-message');
+      button.disabled = true;
+      message.textContent = 'Submitting…';
+
+      try {
+        const response = await fetch(SUPABASE_URL + '/rest/v1/chicago_update_subscribers', {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify({ email }),
+        });
+        const body = await response.json().catch(() => null);
+        if (response.status === 409) {
+          message.textContent = 'That email address is already subscribed.';
+          return;
+        }
+        if (!response.ok) {
+          throw new Error((body && body.message) || `Sign-up failed (${response.status}).`);
+        }
+
+        form.reset();
+        message.textContent = 'Thanks for signing up. You’ll receive updates from this site.';
+      } catch (error) {
+        message.textContent = `Could not submit your email: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById('updates-signup-form').addEventListener('submit', subscribeForUpdates);
     updateCountdown();
     window.setInterval(updateCountdown, 1000);
     loadTrainingMileage();
