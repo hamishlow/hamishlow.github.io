@@ -494,15 +494,12 @@ on conflict (runner) do nothing;
 -- set miles = 123.45, updated_at = now()
 -- where runner = 'Hamish';
 
--- Before opening markets, set the confirmed marathon start time as closes_at
--- and agree/publish the mileage activity-log source. Then open the markets:
--- update public.chicago_markets
--- set closes_at = '<confirmed Chicago start timestamp>'::timestamptz, is_open = true
--- where id in ('hamish-pb', 'ben-margin', 'training-miles', 'ben-finish', 'hamish-finish');
--- The May 1 training market opens independently and closes at midnight CDT after May 1.
---
--- Replace the placeholder with the confirmed Chicago Marathon start time
--- before opening; the SQL line above is an instruction, not runnable as-is.
+-- Open the five marathon markets now; they close at 1:00 a.m. Chicago time
+-- on 10 October 2027. The May 1 training market has its own earlier deadline.
+update public.chicago_markets
+set closes_at = '2027-10-10 01:00:00 America/Chicago'::timestamptz,
+    is_open = true
+where id in ('hamish-pb', 'ben-margin', 'training-miles', 'ben-finish', 'hamish-finish');
 --
 -- Settle each market in SQL Editor after results are confirmed:
 -- update public.chicago_markets set result = 'a' where id = 'hamish-pb'; -- Yes
