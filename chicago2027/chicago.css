@@ -89,10 +89,11 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .fundraising-goal-card > span { color: var(--muted); font-size: .75rem; }
 .fundraising-goal-card a { grid-column: 1 / -1; color: var(--ink); font-size: .77rem; font-weight: 700; text-decoration-color: #9aaf9f; text-underline-offset: 3px; }
 .fundraising-progress-note { margin: 9px 0 0; color: var(--muted); font-size: .7rem; }
-.bookies-teaser { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px max(5vw, calc((100vw - 1200px) / 2)); border-bottom: 1px solid var(--line); background: #edf1e8; }
-.bookies-teaser p { max-width: 760px; margin: 0; color: #506266; font-size: .84rem; }
-.bookies-teaser strong { margin-right: 7px; color: var(--ink); }
-.bookies-teaser .inline-link { flex: 0 0 auto; }
+.bookies-teaser { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px max(5vw, calc((100vw - 1200px) / 2)); color: #f7f8f2; background: #1b383b; }
+.bookies-teaser-copy { flex: 1; }
+.bookies-teaser h2 { margin: 0 0 7px; color: #fff; font: 700 clamp(1.5rem, 3vw, 2.15rem)/1.2 var(--serif); letter-spacing: -.025em; }
+.bookies-teaser p { max-width: 760px; margin: 0; color: #c3d2cb; font-size: .9rem; }
+.bookies-teaser .button { flex: 0 0 auto; }
 .section { max-width: 1120px; margin: auto; padding: 100px 36px; }
 .cause-section { padding-top: 76px; padding-bottom: 76px; }
 .section-label { margin-bottom: 34px; color: #698078; font-size: .68rem; font-weight: 700; letter-spacing: .15em; }
@@ -144,14 +145,14 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 
 .training-progress { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(30px, 6vw, 72px); margin-top: 18px; padding: 30px 0 0; border-top: 1px solid rgba(195,210,203,.25); }
 .training-countdown h2, .training-mileage h3 { margin: 0 0 18px; color: #fff; font: 700 clamp(1.7rem, 2.4vw, 2.1rem)/1.2 var(--serif); letter-spacing: -.03em; }
-.training-countdown-intro { margin: -8px 0 0; color: #c3d2cb; font-size: .9rem; }
+.training-countdown-intro, .training-mileage-intro { min-height: 1.4em; margin: -8px 0 0; color: #c3d2cb; font-size: .9rem; }
 .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
 .countdown-unit { padding: 12px 6px; border: 1px solid rgba(195,210,203,.28); background: #24464a; text-align: center; }
 .countdown-unit strong, .countdown-unit span { display: block; }
 .countdown-unit strong { color: #f7f8f2; font: 700 clamp(1.25rem, 2.4vw, 2rem)/1.1 var(--serif); font-variant-numeric: tabular-nums; }
 .countdown-unit span { margin-top: 5px; color: #afc7bc; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .countdown-status, .training-mileage-status { min-height: 1.4em; margin: 12px 0 0; color: #afc7bc; font-size: .73rem; }
-.training-mileage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.training-mileage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .training-mileage-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 10px; padding: 18px; border: 1px solid rgba(195,210,203,.28); background: #24464a; }
 .training-mileage-card span { color: #f7f8f2; font: 600 1.12rem var(--serif); }
 .training-mileage-card strong { color: var(--lime); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
