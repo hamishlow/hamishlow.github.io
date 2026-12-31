@@ -153,7 +153,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .countdown-unit span { margin-top: 5px; color: #afc7bc; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .countdown-status, .training-mileage-status { min-height: 1.4em; margin: 12px 0 0; color: #afc7bc; font-size: .73rem; }
 .training-mileage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
-.training-mileage-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 10px; padding: 18px; border: 1px solid rgba(195,210,203,.28); background: #24464a; }
+.training-mileage-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 10px; padding: 11px 18px; border: 1px solid rgba(195,210,203,.28); background: #24464a; }
 .training-mileage-card span { color: #f7f8f2; font: 600 1.12rem var(--serif); }
 .training-mileage-card strong { color: var(--lime); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .training-mileage-card small { grid-column: 1 / -1; color: #afc7bc; font-size: .72rem; }
@@ -434,7 +434,7 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
   .bookie-cta { padding: 32px 18px; }
   .account-actions { flex-direction: column; }
   .mileage-grid { grid-template-columns: 1fr; }
-  .training-mileage-card { gap: 4px 5px; padding: 14px 11px; }
+  .training-mileage-card { gap: 4px 5px; padding: 7px 11px; }
   .training-mileage-card span { font-size: 1rem; }
   .training-mileage-card strong { font-size: 1.15rem; }
   .results { min-width: 650px; }
