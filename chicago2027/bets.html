@@ -38,8 +38,12 @@
         <div class="rules-grid">
           <article class="rule-card">
             <span class="rule-number">01</span>
-            <h3>Donate to Special Children&rsquo;s Charities</h3>
-            <p>Register here and use that name when you tell the organiser what you donated. The organiser will add matching Stumble Pounds based on your report: £1 or $1 gives you 1 S£. This works on trust.</p>
+            <h3>Donate and register</h3>
+            <p>Once you have donated to support Special Children&rsquo;s Charities, <a href="#account-title">register here</a> to enter the Stumble Bookies and place your bets. Enter the amount of your donation below to receive matching Stumble Pounds: £1 or $1 gives you 1 S£. This works on trust.</p>
+            <div class="bookies-donation-links" aria-label="Donate to Special Children&rsquo;s Charities">
+              <a class="button button-outline" href="https://www.givengain.com/project/hamish-raising-funds-for-special-childrens-charities-151414" target="_blank" rel="noopener noreferrer">Donate for Hamish</a>
+              <a class="button button-outline" href="https://www.givengain.com/project/hamish-raising-funds-for-special-childrens-charities-151414" target="_blank" rel="noopener noreferrer">Donate for Ben</a>
+            </div>
           </article>
           <article class="rule-card">
             <span class="rule-number">02</span>
@@ -59,17 +63,25 @@
         <div class="account-panel">
           <div class="account-copy">
             <h2 id="account-title">Register or<br><em>check your balance.</em></h2>
-            <p>After registering and donating, tell the organiser the amount. They’ll credit matching Stumble Pounds based on your report; donations aren’t independently verified.</p>
+            <p>Enter the amount and currency of your donation below. The amount you enter is credited to your Stumble Pounds balance immediately; donations aren&rsquo;t independently verified, so this works on trust.</p>
           </div>
           <div class="account-form">
             <label for="bettor-name">Your name</label>
             <input id="bettor-name" type="text" maxlength="30" autocomplete="name" placeholder="At least 2 characters">
             <label for="bettor-pin">4-digit PIN</label>
             <input id="bettor-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="••••">
+            <label for="donation-amount">Donation amount</label>
+            <input id="donation-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 10">
+            <label for="donation-currency">Donation currency</label>
+            <select id="donation-currency">
+              <option value="GBP">Pounds (£)</option>
+              <option value="USD">Dollars ($)</option>
+            </select>
             <div class="account-actions">
               <button id="register-player" class="button button-dark" type="button">Register</button>
               <button id="check-balance" class="button button-outline" type="button">Check balance</button>
             </div>
+            <button id="report-donation" class="button button-outline report-donation-button" type="button">Submit donation amount</button>
             <p id="account-message" class="form-message" role="status"></p>
             <p class="balance-line">Available to bet <strong id="bettor-balance">Enter your name and PIN</strong></p>
           </div>
@@ -102,7 +114,6 @@
             <div>
               <h2 id="mileage-title">Miles on the<br><em>road to Chicago.</em></h2>
               <p>Ben’s and Hamish’s 2027 training totals sync from Strava weekly. The chart shows cumulative mileage so far and the next four weeks.</p>
-              <a class="inline-link" href="mileage-2026.html">See the 2026 training mileage charts <span aria-hidden="true">&rarr;</span></a>
             </div>
             <span class="status-pill">WEEKLY UPDATES</span>
           </div>
@@ -129,6 +140,10 @@
             </div>
           </div>
         </section>
+        <a class="mileage-history-callout" href="mileage-2026.html">
+          <span>Before you place your bets, see the 2026 training mileage charts</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
         <div id="markets" class="market-grid"></div>
         <p id="bet-message" class="bet-message" role="status"></p>
       </section>
@@ -422,7 +437,7 @@
       ? 'No 2027 mileage recorded yet. The chart will update after the first weekly Strava sync.'
       : missingRunners.length
         ? `2027 mileage for ${missingRunners.join(' and ')} will appear after their first runs are synced.`
-        : 'Y-axis scales to include both runners and the Hamish × 1.4 reference.';
+        : '';
   }
 
   async function loadMileageChart() {
@@ -529,7 +544,36 @@
         method: 'POST',
         body: JSON.stringify({ p_name: name, p_pin: pin }),
       });
-      $('account-message').textContent = `Account registered for ${result.name}. After donating, tell the organiser the amount so they can credit your matching Stumble Pounds.`;
+      $('account-message').textContent = `Account registered for ${result.name}. Enter your donation amount below to add matching Stumble Pounds to your balance.`;
+      await checkBalance(false);
+    } catch (e) {
+      $('account-message').textContent = e.message;
+    }
+  }
+
+  async function reportDonation() {
+    const name = $('bettor-name').value.trim();
+    const pin = $('bettor-pin').value.trim();
+    const amountText = $('donation-amount').value.trim();
+    const amount = Number(amountText);
+    const currency = $('donation-currency').value;
+    if (!name) { $('account-message').textContent = 'Enter your name first.'; $('bettor-name').focus(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { $('account-message').textContent = 'Enter your 4-digit PIN.'; $('bettor-pin').focus(); return; }
+    if (!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(amountText) || !Number.isFinite(amount) || amount <= 0) {
+      $('account-message').textContent = 'Enter a donation amount greater than zero, with up to 2 decimal places.';
+      $('donation-amount').focus();
+      return;
+    }
+    $('account-message').textContent = 'Submitting donation amount…';
+    try {
+      const result = await api('rpc/chicago_credit_donation', {
+        method: 'POST',
+        body: JSON.stringify({ p_name: name, p_pin: pin, p_amount: amount, p_currency: currency }),
+      });
+      const currencySymbol = currency === 'GBP' ? '£' : '$';
+      const donation = amount.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      $('account-message').textContent = `${currencySymbol}${donation} reported; ${fmt(amount)} has been credited to ${result.name}’s balance. This works on trust.`;
+      await load();
       await checkBalance(false);
     } catch (e) {
       $('account-message').textContent = e.message;
@@ -562,6 +606,7 @@
 
   $('register-player').addEventListener('click', registerPlayer);
   $('check-balance').addEventListener('click', () => checkBalance());
+  $('report-donation').addEventListener('click', reportDonation);
   $('bettor-name').addEventListener('input', () => {
     accountBalance = null;
     $('bettor-balance').textContent = 'Check your balance';

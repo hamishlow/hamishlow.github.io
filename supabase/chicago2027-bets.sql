@@ -212,6 +212,46 @@ exception
 end;
 $$;
 
+create or replace function public.chicago_credit_donation(
+  p_name text,
+  p_pin text,
+  p_amount numeric,
+  p_currency text
+)
+returns json
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v_player public.chicago_players;
+  v_credit_id bigint;
+begin
+  select * into v_player
+  from public.chicago_players
+  where lower(name) = lower(btrim(p_name));
+
+  if not found then
+    raise exception 'No account found for that name. Register first.';
+  end if;
+  if p_pin is null or v_player.pin_hash <> crypt(p_pin, v_player.pin_hash) then
+    raise exception 'Wrong PIN for %.', v_player.name;
+  end if;
+  if p_amount is null or p_amount <= 0 or p_amount <> round(p_amount, 2) then
+    raise exception 'Enter a donation amount greater than zero, with up to 2 decimal places.';
+  end if;
+  if p_currency is null or p_currency not in ('GBP', 'USD') then
+    raise exception 'Choose GBP or USD as the donation currency.';
+  end if;
+
+  insert into public.chicago_credits (player, amount, currency, receipt_ref)
+  values (v_player.name, p_amount, p_currency, 'self-reported-' || gen_random_uuid()::text)
+  returning id into v_credit_id;
+
+  return json_build_object('credit_id', v_credit_id, 'name', v_player.name);
+end;
+$$;
+
 create or replace function public.chicago_player_balance(p_name text, p_pin text)
 returns json
 language plpgsql
@@ -321,9 +361,11 @@ end;
 $$;
 
 revoke all on function public.chicago_register_player(text, text) from public;
+revoke all on function public.chicago_credit_donation(text, text, numeric, text) from public;
 revoke all on function public.chicago_player_balance(text, text) from public;
 revoke all on function public.chicago_place_bet(text, text, text, text, numeric) from public;
 grant execute on function public.chicago_register_player(text, text) to anon, authenticated;
+grant execute on function public.chicago_credit_donation(text, text, numeric, text) to anon, authenticated;
 grant execute on function public.chicago_player_balance(text, text) to anon, authenticated;
 grant execute on function public.chicago_place_bet(text, text, text, text, numeric) to anon, authenticated;
 
@@ -440,12 +482,8 @@ values ('Ben', 0, '2027-01-01 00:00:00-06'),
        ('Hamish', 0, '2027-01-01 00:00:00-06')
 on conflict (runner) do nothing;
 
--- After verifying a donation, register the supporter and add one credit row.
--- The amount is credited 1:1 in the donated currency; no currency conversion.
--- Use a unique receipt/reference for each donation to prevent duplicate credits.
--- Example:
--- insert into public.chicago_credits (player, amount, currency, receipt_ref)
--- values ('Supporter Name', 25.00, 'GBP', 'unique-receipt-reference');
+-- Donation amounts entered by supporters are credited 1:1 in the selected
+-- currency by chicago_credit_donation. This is self-reported and trust-based.
 
 -- Update cumulative mileage totals weekly (miles from 1 Jan 2027):
 -- update public.chicago_training_mileage
