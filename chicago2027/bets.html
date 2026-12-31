@@ -222,6 +222,14 @@
   const fmt = (n) => 'S£' + Number(n || 0).toLocaleString('en-GB', {
     minimumFractionDigits: 0, maximumFractionDigits: 2,
   });
+  const marketPreviewTitles = new Map([
+    ['ben-finish', 'Will Ben finish?'],
+    ['hamish-finish', 'Will Hamish finish?'],
+    ['training-miles', 'Will Ben run 40% more miles than Hamish?'],
+    ['ben-training-may-1', 'Will Ben lead training by May 1?'],
+    ['hamish-pb', 'Can Hamish beat Ben’s 4:11?'],
+    ['ben-margin', 'Will Ben win by 30+ minutes?'],
+  ]);
   let markets = [];
   let bets = [];
   let mileage = [];
@@ -287,7 +295,7 @@
     $('market-preview').innerHTML = markets.map((m, index) =>
       `<a class="market-preview" href="#markets">
         <span class="market-index">${String(index + 1).padStart(2, '0')}</span>
-        <div><h3>${esc(m.title)}</h3><p>${esc(m.option_a)} · ${esc(m.option_b)}</p></div>
+        <div><h3>${esc(marketPreviewTitles.get(m.id) || m.title)}</h3><p>${esc(m.option_a)} · ${esc(m.option_b)}</p></div>
         <span class="market-state">${esc(marketStatus(m))}</span>
       </a>`
     ).join('');
