@@ -219,6 +219,8 @@ h2 { color: var(--ink); font: 700 clamp(2.4rem, 4.2vw, 4rem)/1.08 var(--serif); 
 .bookie-cta { padding: 37px; text-align: center; color: white; background: #1b383b; }
 .bookie-cta .eyebrow { color: var(--lime); }
 .bookie-cta h2 { margin: 0 0 25px; color: white; font-size: 2.4rem; }
+.bookie-contact { margin: 16px 0 0; color: #c3d2cb; font-size: .8rem; }
+.bookie-contact a { color: var(--lime); font-weight: 700; }
 
 /* Chicago Stumble Bookies */
 .preview-notice { margin-top: 24px; }
