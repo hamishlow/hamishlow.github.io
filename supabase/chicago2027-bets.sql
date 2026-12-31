@@ -100,6 +100,15 @@ create table if not exists public.chicago_training_daily (
   primary key (runner, activity_date)
 );
 
+create table if not exists public.chicago_update_subscribers (
+  email         text primary key check (
+    email = lower(btrim(email))
+    and length(email) <= 254
+    and email ~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$'
+  ),
+  subscribed_at timestamptz not null default now()
+);
+
 alter table public.chicago_training_daily
   drop constraint if exists chicago_training_daily_activity_date_check;
 alter table public.chicago_training_daily
@@ -114,6 +123,7 @@ alter table public.chicago_training_mileage enable row level security;
 alter table public.chicago_strava_connections enable row level security;
 alter table public.chicago_strava_oauth_state enable row level security;
 alter table public.chicago_training_daily enable row level security;
+alter table public.chicago_update_subscribers enable row level security;
 
 drop policy if exists "Chicago markets are public" on public.chicago_markets;
 create policy "Chicago markets are public"
@@ -131,12 +141,19 @@ drop policy if exists "Chicago daily mileage is public" on public.chicago_traini
 create policy "Chicago daily mileage is public"
   on public.chicago_training_daily for select using (true);
 
+drop policy if exists "Chicago update subscribers can sign up" on public.chicago_update_subscribers;
+create policy "Chicago update subscribers can sign up"
+  on public.chicago_update_subscribers for insert to anon
+  with check (true);
+
 revoke all on public.chicago_players, public.chicago_credits from public, anon, authenticated;
 revoke all on public.chicago_markets, public.chicago_bets,
   public.chicago_training_mileage from public, anon, authenticated;
 revoke all on public.chicago_strava_connections,
   public.chicago_strava_oauth_state from public, anon, authenticated;
 revoke all on public.chicago_training_daily from public, anon, authenticated;
+revoke all on public.chicago_update_subscribers from public, anon, authenticated;
+grant insert (email) on public.chicago_update_subscribers to anon;
 grant all on public.chicago_strava_connections,
   public.chicago_strava_oauth_state to service_role;
 grant all on public.chicago_training_daily to service_role;
