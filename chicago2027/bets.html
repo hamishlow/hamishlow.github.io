@@ -135,7 +135,7 @@
           <div class="mileage-chart-panel">
             <div class="mileage-chart-heading">
               <h3>2027 training miles</h3>
-              <p>Each dot shows cumulative mileage on a day with a recorded run. The x-axis covers at least a month, all recorded runs and four weeks beyond today.</p>
+              <p>Each dot shows cumulative mileage on a day with a recorded run. The line continues at the latest total through today; totals sync weekly.</p>
             </div>
             <div class="mileage-chart-legend" aria-label="Chart legend">
               <span><i class="mileage-legend-ben"></i>Ben</span>
@@ -145,7 +145,7 @@
             <div class="mileage-chart-scroll">
               <svg id="mileage-2027-chart" class="mileage-chart" viewBox="0 0 900 360" role="img" aria-labelledby="mileage-2027-chart-title mileage-2027-chart-description" hidden>
                 <title id="mileage-2027-chart-title">Ben and Hamish’s cumulative running mileage in 2027</title>
-                <desc id="mileage-2027-chart-description">Cumulative mileage for Ben and Hamish on each day with a recorded run, joined by lines. The horizontal axis covers at least a month, all recorded runs and four weeks beyond today.</desc>
+                <desc id="mileage-2027-chart-description">Cumulative mileage for Ben and Hamish from 1 January through today. Dots mark recorded runs, and lines continue horizontally after the latest run. The horizontal axis covers at least a month and four weeks beyond today.</desc>
               </svg>
             </div>
           </div>
@@ -328,6 +328,7 @@
     const yearStart = new Date(Date.UTC(2027, 0, 1));
     const now = new Date();
     const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    const todayIndex = Math.floor((today - yearStart) / 86400000);
     const endDate = new Date(today);
     endDate.setUTCDate(endDate.getUTCDate() + 28);
     const minimumEndDate = new Date(Date.UTC(2027, 1, 1));
@@ -389,12 +390,26 @@
       }
     }
     if (today >= yearStart && today <= endDate) {
-      const todayIndex = Math.floor((today - yearStart) / 86400000);
       const todayX = x(todayIndex);
       grid.push(`<line class="chart-today-line" x1="${todayX}" y1="${top}" x2="${todayX}" y2="${top + plotHeight}"></line>`);
       labels.push(`<text class="chart-axis-label" x="${todayX}" y="${top - 4}" text-anchor="middle">Today</text>`);
     }
 
+    const lineFor = (runner) => {
+      if (!byRunner[runner].size) return [];
+      const points = [{ day: 0, total: 0 }];
+      for (const point of series[runner]) {
+        const previous = points[points.length - 1];
+        if (previous.day < todayIndex && point.day > todayIndex) {
+          points.push({ day: todayIndex, total: previous.total });
+        }
+        points.push(point);
+      }
+      const last = points[points.length - 1];
+      if (last.day < todayIndex) points.push({ day: todayIndex, total: last.total });
+      return points;
+    };
+    const lines = { Ben: lineFor('Ben'), Hamish: lineFor('Hamish') };
     const pathFor = (points) => points.map((point, index) =>
       `${index === 0 ? 'M' : 'L'}${x(point.day).toFixed(2)},${y(point.total).toFixed(2)}`
     ).join(' ');
@@ -405,13 +420,13 @@
       return `<circle class="mileage-point-${runner.toLowerCase()}" cx="${x(point.day).toFixed(2)}" cy="${y(point.total).toFixed(2)}" r="3.5"><title>${runner}: ${point.total.toLocaleString('en-GB', { maximumFractionDigits: 2 })} cumulative miles on ${date}</title></circle>`;
     }).join('');
     svg.innerHTML = `<title id="mileage-2027-chart-title">Ben and Hamish’s cumulative running mileage in 2027</title>
-      <desc id="mileage-2027-chart-description">Cumulative mileage for Ben and Hamish on each day with a recorded run, joined by lines. The horizontal axis covers at least a month, all recorded runs and four weeks beyond today.</desc>
+      <desc id="mileage-2027-chart-description">Cumulative mileage for Ben and Hamish from 1 January through today. Dots mark recorded runs, and lines continue horizontally after the latest run. The horizontal axis covers at least a month and four weeks beyond today.</desc>
       <defs><clipPath id="mileage-2027-plot-clip"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"></rect></clipPath></defs>
       <text class="chart-axis-label" transform="translate(15 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Cumulative miles</text>
       ${grid.join('')}
       <text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 5}" text-anchor="middle">Date</text>
-      ${series.Ben.length > 1 ? `<path class="mileage-line mileage-line-ben" clip-path="url(#mileage-2027-plot-clip)" d="${pathFor(series.Ben)}"></path>` : ''}
-      ${series.Hamish.length > 1 ? `<path class="mileage-line mileage-line-hamish" clip-path="url(#mileage-2027-plot-clip)" d="${pathFor(series.Hamish)}"></path>` : ''}
+      ${lines.Ben.length > 1 ? `<path class="mileage-line mileage-line-ben" clip-path="url(#mileage-2027-plot-clip)" d="${pathFor(lines.Ben)}"></path>` : ''}
+      ${lines.Hamish.length > 1 ? `<path class="mileage-line mileage-line-hamish" clip-path="url(#mileage-2027-plot-clip)" d="${pathFor(lines.Hamish)}"></path>` : ''}
       ${circlesFor('Ben')}
       ${circlesFor('Hamish')}
       ${labels.join('')}`;
