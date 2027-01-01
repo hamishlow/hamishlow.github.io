@@ -88,6 +88,7 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .fundraising-goal-card strong { color: #567461; font-size: 1.12rem; }
 .fundraising-goal-card > span { color: var(--muted); font-size: .75rem; }
 .fundraising-goal-card a { grid-column: 1 / -1; color: var(--ink); font-size: .77rem; font-weight: 700; text-decoration-color: #9aaf9f; text-underline-offset: 3px; }
+.fundraising-progress-summary { max-width: 760px; margin: 20px auto 0; }
 .fundraising-progress-note { margin: 9px 0 0; color: var(--muted); font-size: .7rem; }
 .bookies-teaser { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px max(5vw, calc((100vw - 1200px) / 2)); color: #f7f8f2; background: #1b383b; }
 .bookies-teaser-copy { flex: 1; }

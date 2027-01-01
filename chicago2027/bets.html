@@ -159,22 +159,6 @@
         <p id="bet-message" class="bet-message" role="status"></p>
       </section>
 
-      <section class="section leaderboard-section">
-        <div class="section-label"><span>05</span> LEADERBOARD</div>
-        <h2>The Stumble<br><em>League.</em></h2>
-        <div class="results-wrap">
-          <table class="results">
-            <thead><tr><th class="pos">#</th><th>Supporter</th><th>Staked</th><th>Balance</th></tr></thead>
-            <tbody id="leaderboard"><tr><td colspan="4" class="muted">No credited supporters yet.</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="section feed-section">
-        <div class="section-label"><span>06</span> BETS PLACED</div>
-        <ul id="feed" class="bet-feed"><li class="muted">No bets yet.</li></ul>
-      </section>
-
       <section class="bookie-cta">
         <p class="eyebrow">BACK THE RUNNERS</p>
         <h2>Every prediction starts<br>with a good cause.</h2>
@@ -223,7 +207,6 @@
   let bets = [];
   let mileage = [];
   let mileageHistory = [];
-  let leaderboard = [];
   let accountBalance = null;
   let connected = false;
 
@@ -303,47 +286,6 @@
           <span class="muted">Choose a side to place your bet.</span>
         </div>
       </article>`;
-    }).join('');
-  }
-
-  function renderLeaderboard() {
-    if (!leaderboard.length) {
-      $('leaderboard').innerHTML = '<tr><td colspan="4" class="muted">No credited supporters yet.</td></tr>';
-      return;
-    }
-    const rows = [...leaderboard].sort((a, b) => Number(b.balance) - Number(a.balance) || a.name.localeCompare(b.name));
-    $('leaderboard').innerHTML = rows.map((r, i) =>
-      `<tr><td class="pos">${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.staked)}</td><td><strong>${fmt(r.balance)}</strong></td></tr>`
-    ).join('');
-  }
-
-  function payout(bet) {
-    const m = markets.find((x) => x.id === bet.market_id);
-    if (!m || !m.result) return null;
-    if (m.result === 'void') return Number(bet.stake);
-    const inMarket = bets.filter((b) => b.market_id === m.id);
-    const total = inMarket.reduce((s, b) => s + Number(b.stake), 0);
-    const winPool = inMarket.filter((b) => b.pick === m.result)
-      .reduce((s, b) => s + Number(b.stake), 0);
-    if (!winPool) return Number(bet.stake);
-    return bet.pick === m.result ? Number(bet.stake) * total / winPool : 0;
-  }
-
-  function renderFeed() {
-    if (!bets.length) {
-      $('feed').innerHTML = '<li class="muted">No bets yet.</li>';
-      return;
-    }
-    $('feed').innerHTML = [...bets].reverse().map((b) => {
-      const m = markets.find((x) => x.id === b.market_id);
-      const pickName = m ? (b.pick === 'a' ? m.option_a : m.option_b) : b.pick;
-      const returned = payout(b);
-      const outcome = returned === null ? '' : returned > Number(b.stake)
-        ? ` <span class="win">returned ${fmt(returned)}</span>`
-        : returned === Number(b.stake) ? ' <span class="muted">refunded</span>' : ' <span class="lose">lost</span>';
-      const when = new Date(b.placed_at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-      return `<li><strong>${esc(b.player)}</strong> put ${fmt(b.stake)} on <strong>${esc(pickName)}</strong>
-        ${m ? '(' + esc(m.title) + ')' : ''}${outcome} <span class="muted">· ${esc(when)}</span></li>`;
     }).join('');
   }
 
@@ -482,8 +424,6 @@
   function renderAll() {
     renderSummary();
     renderMarkets();
-    renderLeaderboard();
-    renderFeed();
     renderMileage();
   }
 
@@ -493,9 +433,8 @@
         api('chicago_markets?select=*&order=sort'),
         api('chicago_bets?select=*&order=placed_at'),
         api('chicago_training_mileage?select=*&order=runner'),
-        api('chicago_leaderboard?select=*'),
       ]);
-      [markets, bets, mileage, leaderboard] = results;
+      [markets, bets, mileage] = results;
       const marketOrder = new Map([
         ['ben-finish', 1],
         ['hamish-finish', 2],
@@ -532,8 +471,6 @@
       $('odds-summary').innerHTML = '<tr><td colspan="5" class="muted">Markets unavailable until the Supabase setup is complete.</td></tr>';
       $('markets').innerHTML = '<p class="muted">Markets unavailable until the Supabase setup is complete.</p>';
       $('mileage-totals').innerHTML = '<p class="muted">Mileage totals unavailable until the Supabase setup is complete.</p>';
-      $('leaderboard').innerHTML = '<tr><td colspan="4" class="muted">Leaderboard unavailable until the Supabase setup is complete.</td></tr>';
-      $('feed').innerHTML = '<li class="muted">Bet feed unavailable until the Supabase setup is complete.</li>';
     }
   }
 
