@@ -453,7 +453,7 @@ insert into public.chicago_markets
   (id, title, details, option_a, option_b, closes_at, is_open, sort)
 values
   ('hamish-pb',
-   'Will Hamish beat Ben’s 4:11 marathon PB in his first marathon?',
+   'Will Hamish beat Ben’s 4:11 marathon time in his first marathon?',
    'Yes if Hamish’s official chip time is under 4:11:00. A time of 4:11:00 or slower, or no official finish, resolves No.',
    'Yes', 'No', null, false, 4),
   ('ben-margin',
@@ -487,7 +487,7 @@ set title = 'Who will log the most training miles: Ben or Hamish?',
 where id = 'training-miles';
 
 update public.chicago_markets
-set title = 'Will Hamish beat Ben’s 4:11 marathon PB in his first marathon?',
+set title = 'Will Hamish beat Ben’s 4:11 marathon time in his first marathon?',
     sort = 5
 where id = 'hamish-pb';
 
