@@ -343,7 +343,7 @@ begin
     raise exception 'Enter a stake greater than zero, to two decimal places.';
   end if;
   if p_pick is null or p_pick not in ('a', 'b') then
-    raise exception 'Choose Yes or No.';
+    raise exception 'Choose one of the available options.';
   end if;
 
   select * into v_market
@@ -461,9 +461,9 @@ values
    'Yes only if both finish and Ben’s official chip time is more than 30 minutes faster. Exactly 30 minutes or less resolves No.',
    'Yes', 'No', null, false, 5),
   ('training-miles',
-   'Will Ben run at least 40% more training miles than Hamish?',
-   'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
-   'Yes', 'No', null, false, 3),
+   'Who will log the most training miles: Ben or Hamish?',
+   'Compare each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. The runner with more miles wins. A tie resolves as void and stakes are refunded. Both totals sync from Strava weekly.',
+   'Ben', 'Hamish', null, false, 3),
   ('ben-training-may-1',
    'Will Ben have done more training than Hamish by May 1st?',
    'Compare each runner’s recorded running miles from 1 January through 1 May 2027, inclusive. Yes if Ben’s total is greater; a tie or fewer miles resolves No. Betting closes at midnight CDT after 1 May. Settle once both runners’ weekly Strava sync includes 1 May.',
@@ -479,8 +479,10 @@ values
 on conflict (id) do nothing;
 
 update public.chicago_markets
-set title = 'Will Ben run at least 40% more training miles than Hamish?',
-    details = 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
+set title = 'Who will log the most training miles: Ben or Hamish?',
+    details = 'Compare each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. The runner with more miles wins. A tie resolves as void and stakes are refunded. Both totals sync from Strava weekly.',
+    option_a = 'Ben',
+    option_b = 'Hamish',
     sort = 3
 where id = 'training-miles';
 

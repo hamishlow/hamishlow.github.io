@@ -38,7 +38,7 @@
         </div>
         <ul class="market-list">
           <li><a class="market-preview" href="#markets">Will both runners make it to the finish?</a></li>
-          <li><a class="market-preview" href="#markets">Will Ben train 40% more than his Dad?</a></li>
+          <li><a class="market-preview" href="#markets">Ben v Hamish: who will train the most?</a></li>
           <li><a class="market-preview" href="#markets">Can Dad beat Ben&rsquo;s marathon record?</a></li>
         </ul>
       </section>
@@ -111,7 +111,7 @@
         <div class="results-wrap">
           <table class="results odds-table">
             <thead>
-              <tr><th>Market</th><th>Yes</th><th>No</th><th>Total pool</th><th>Status</th></tr>
+              <tr><th>Market</th><th>Option A</th><th>Option B</th><th>Total pool</th><th>Status</th></tr>
             </thead>
             <tbody id="odds-summary">
               <tr><td colspan="5" class="muted">Loading the markets…</td></tr>
@@ -512,8 +512,10 @@
           if (market.id === 'training-miles') {
             return {
               ...sortedMarket,
-              title: 'Will Ben run at least 40% more training miles than Hamish?',
-              details: 'Count each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. Yes if Ben’s total is at least 1.4 times Hamish’s total; otherwise No. Both totals sync from Strava weekly. A tie resolves No.',
+              title: 'Who will log the most training miles: Ben or Hamish?',
+              details: 'Compare each runner’s recorded running miles from midnight on 1 January 2027 through the day before race day. The runner with more miles wins. A tie resolves as void and stakes are refunded. Both totals sync from Strava weekly.',
+              option_a: 'Ben',
+              option_b: 'Hamish',
             };
           }
           if (market.id === 'hamish-pb') {
