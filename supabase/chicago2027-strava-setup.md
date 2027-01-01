@@ -1,6 +1,6 @@
 # Chicago 2027 Strava mileage
 
-The Bookies page plots Ben's and Hamish's cumulative daily running miles for 2026 and 2027, including a Hamish × 1.4 reference line. Each runner must authorize their own Strava account. The integration requests read access only and stores OAuth tokens in private Supabase tables; the public charts expose daily running distances for both years.
+The Bookies page plots Ben's and Hamish's cumulative daily running miles for 2026 and 2027. Each runner must authorize their own Strava account. The integration requests read access only and stores OAuth tokens in private Supabase tables; the public charts expose daily running distances for both years.
 
 The weekly sync refreshes the daily charts for both years. It updates each runner's official 2027 training total only after `CHICAGO_RACE_DATE` is configured.
 
@@ -96,4 +96,4 @@ The weekly sync refreshes the daily charts for both years. It updates each runne
 
    Add `CHICAGO_RACE_DATE` with the confirmed date as its value on the same Supabase **Edge Function secrets** page, then click **Save**.
 
-The function sums `Run`, `TrailRun`, and `VirtualRun` distances in miles. Both yearly graphs are cumulative by local activity date; the 2027 graph's y-axis auto-scales and its x-axis extends four weeks beyond today. The 2027 chart data is refreshed by the weekly sync after the SQL and function updates above are applied. The integration does not publish activity names, routes, or locations. Tokens and refresh tokens remain server-side.
+The function sums `Run`, `TrailRun`, and `VirtualRun` distances in miles. Both yearly graphs are cumulative by local activity date; the 2027 graph's y-axis auto-scales, and its x-axis covers at least one month, all recorded runs and four weeks beyond today. The 2027 chart data is refreshed by the weekly sync after the SQL and function updates above are applied. The integration does not publish activity names, routes, or locations. Tokens and refresh tokens remain server-side.
